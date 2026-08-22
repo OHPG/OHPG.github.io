@@ -36,6 +36,7 @@ export interface AppConfig {
   shortDesc: string
   fullDesc: string
   icon: string
+  iconUrl: string
   screenshots: {
     phone: string[]
     tablet: string[]

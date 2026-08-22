@@ -6,6 +6,7 @@
     "shortDesc": "支持 4K/HDR 播放，智能倍速，字幕同步，跨设备播放列表管理。",
     "fullDesc": "FinPlayer 是一款专业的音视频播放工具，支持 4K/HDR 视频流畅播放，0.25x-4x 智能倍速，多轨字幕实时同步，以及跨设备播放列表管理。无论是追剧、听书还是学习，FinPlayer 都能为你带来随心所欲的播放体验。内置智能字幕下载引擎，自动匹配字幕资源，让每一次播放都恰到好处。",
     "icon": "🎬",
+    "iconUrl": "/assets/player/icon.png",
     "screenshots": {
       "phone": ["/assets/player/phone-1.svg", "/assets/player/phone-2.svg", "/assets/player/phone-3.svg"],
       "tablet": ["/assets/player/tablet-1.svg", "/assets/player/tablet-2.svg"]
@@ -16,8 +17,6 @@
       { "title": "字幕同步", "desc": "多轨字幕支持，自动下载，实时同步" },
       { "title": "跨设备续播", "desc": "播放进度云同步，换设备无缝衔接" }
     ],
-    "isOpenSource": false,
-    "githubUrl": "",
     "downloads": [
       { "platform": "AppGallery", "label": "华为应用市场", "url": "https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.player", "icon": "huawei" },
       { "platform": "Android", "label": "Google Play", "url": "#", "icon": "play" },
@@ -38,6 +37,7 @@
     "shortDesc": "从素材导入到成片输出，一站式视频编辑，多轨道剪辑、智能转场。",
     "fullDesc": "FinVideo 是一站式视频编辑工具，从素材导入到成片输出，全流程专业级体验。支持视频、音频、字幕、贴图多轨道自由编辑，AI 智能推荐转场效果一键应用，内置 200+ 特效模板拖拽即用。智能剪辑模式自动识别高光时刻，让不会剪辑的人也能快速做出大片。",
     "icon": "🎥",
+    "iconUrl": "/assets/video/icon.png",
     "screenshots": {
       "phone": ["/assets/video/phone-1.svg", "/assets/video/phone-2.svg"],
       "tablet": ["/assets/video/tablet-1.svg"]
@@ -48,10 +48,9 @@
       { "title": "特效叠加", "desc": "内置 200+ 特效模板，拖拽即用" },
       { "title": "一键成片", "desc": "智能剪辑模式，自动识别高光时刻" }
     ],
-    "isOpenSource": false,
-    "githubUrl": "",
+    "githubUrl": "https://github.com/OHPG/FinVideo",
     "downloads": [
-      { "platform": "AppGallery", "label": "华为应用市场", "url": "#", "icon": "huawei" },
+      { "platform": "AppGallery", "label": "华为应用市场", "url": "https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.video", "icon": "huawei" },
       { "platform": "Android", "label": "Google Play", "url": "#", "icon": "play" },
       { "platform": "Windows", "label": "Windows", "url": "#", "icon": "windows" },
       { "platform": "macOS", "label": "macOS", "url": "#", "icon": "mac" }
@@ -69,6 +68,7 @@
     "shortDesc": "海量曲库，智能推荐，Hi-Res 无损音质，陪伴每一个时刻。",
     "fullDesc": "FinMusic 是一款智能音乐播放器，拥有千万级曲库实时更新，AI 根据你的听歌习惯精准推荐，支持 Hi-Res 无损音质播放，带来沉浸式听觉体验。专属听歌模式和社交分享功能，让你一键分享歌单，发现同好，让音乐陪伴每一个时刻。",
     "icon": "🎵",
+    "iconUrl": "/assets/music/icon.png",
     "screenshots": {
       "phone": ["/assets/music/phone-1.svg", "/assets/music/phone-2.svg"],
       "tablet": ["/assets/music/tablet-1.svg"]
@@ -79,10 +79,9 @@
       { "title": "Hi-Res 音质", "desc": "无损音质播放，沉浸式听觉体验" },
       { "title": "社交分享", "desc": "一键分享歌单，发现同好" }
     ],
-    "isOpenSource": false,
     "githubUrl": "",
     "downloads": [
-      { "platform": "AppGallery", "label": "华为应用市场", "url": "#", "icon": "huawei" },
+      { "platform": "AppGallery", "label": "华为应用市场", "url": "https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.music", "icon": "huawei" },
       { "platform": "Android", "label": "Google Play", "url": "#", "icon": "play" },
       { "platform": "iOS", "label": "App Store", "url": "#", "icon": "apple" }
     ],
@@ -99,6 +98,7 @@
     "shortDesc": "集笔记、任务、知识库于一体，双向链接、Markdown、团队协作。",
     "fullDesc": "FinFlow 是集笔记、任务、知识库于一体的生产力工具。支持双向链接让知识形成网络，完整 Markdown 编辑写代码写公式都流畅，实时协同编辑和权限精细化管理让团队协作更高效，全文搜索加 AI 语义检索帮你快速找到所需。让知识形成网络，让想法落地成事。",
     "icon": "📋",
+    "iconUrl": "/assets/flow/icon.png",
     "screenshots": {
       "phone": ["/assets/flow/phone-1.svg", "/assets/flow/phone-2.svg"],
       "tablet": ["/assets/flow/tablet-1.svg"]
@@ -109,9 +109,8 @@
       { "title": "团队协作", "desc": "实时协同编辑，权限精细化管理" },
       { "title": "智能搜索", "desc": "全文搜索 + AI 语义检索，快速找到所需" }
     ],
-    "isOpenSource": true,
-    "githubUrl": "https://github.com/OHPG/FinFlow",
     "downloads": [
+       { "platform": "AppGallery", "label": "华为应用市场", "url": "https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.flow", "icon": "huawei" },
       { "platform": "Windows", "label": "Windows", "url": "#", "icon": "windows" },
       { "platform": "macOS", "label": "macOS", "url": "#", "icon": "mac" },
       { "platform": "Linux", "label": "Linux", "url": "#", "icon": "linux" },

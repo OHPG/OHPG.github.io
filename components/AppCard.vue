@@ -2,7 +2,8 @@
   <NuxtLink :to="`/apps/${app.id}`" class="app-card group">
     <div class="card-inner">
       <div class="app-icon">
-        <span class="text-3xl">{{ app.icon }}</span>
+        <img v-if="app.iconUrl" :src="app.iconUrl" :alt="app.name" class="app-icon-img" />
+        <span v-else class="text-2xl">{{ app.icon }}</span>
       </div>
       <div class="app-content">
         <h3 class="app-name">
@@ -30,7 +31,8 @@ interface AppInfo {
   name: string
   tagline: string
   shortDesc: string
-  icon: string
+  icon?: string
+  iconUrl?: string
 }
 
 const props = defineProps<{
@@ -94,14 +96,19 @@ function iconGradient() {
 }
 
 .app-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
-  background: v-bind(iconGradient());
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
+  padding: 4px;
+}
+
+.app-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
 }
 
 .app-name {
