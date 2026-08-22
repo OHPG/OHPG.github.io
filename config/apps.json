@@ -1,0 +1,93 @@
+[
+  {
+    "id": "finplayer",
+    "name": "FinPlayer",
+    "tagline": "极致音视频播放体验",
+    "description": "支持 4K/HDR 播放，智能倍速，字幕同步，跨设备播放列表管理，让每一次播放都随心所欲。",
+    "icon": "🎬",
+    "screenshots": ["/assets/finplayer-1.png", "/assets/finplayer-2.png", "/assets/finplayer-3.png"],
+    "features": [
+      { "title": "4K HDR 播放", "desc": "原生支持 4K/HDR 视频流畅播放" },
+      { "title": "智能倍速", "desc": "0.25x - 4x 平滑倍速，听不清也能跟得上" },
+      { "title": "字幕同步", "desc": "多轨字幕支持，自动下载，实时同步" },
+      { "title": "跨设备续播", "desc": "播放进度云同步，换设备无缝衔接" }
+    ],
+    "downloads": [
+      { "platform": "Android", "url": "#" },
+      { "platform": "iOS", "url": "#" },
+      { "platform": "Windows", "url": "#" },
+      { "platform": "macOS", "url": "#" }
+    ],
+    "changelog": [
+      { "version": "2.1.0", "date": "2024-08-01", "desc": "新增 HDR 支持，优化倍速平滑度" },
+      { "version": "2.0.0", "date": "2024-06-15", "desc": "全新 UI 设计，新增播放列表功能" }
+    ]
+  },
+  {
+    "id": "finvideo",
+    "name": "FinVideo",
+    "tagline": "专业视频剪辑，人人可用",
+    "description": "从素材导入到成片输出，一站式视频编辑工具，支持多轨道剪辑、特效叠加、智能转场，让视频创作更高效。",
+    "icon": "🎥",
+    "screenshots": ["/assets/finvideo-1.png", "/assets/finvideo-2.png"],
+    "features": [
+      { "title": "多轨道剪辑", "desc": "视频、音频、字幕、贴图多轨道自由编辑" },
+      { "title": "智能转场", "desc": "AI 智能推荐转场效果，一键应用" },
+      { "title": "特效叠加", "desc": "内置 200+ 特效模板，拖拽即用" },
+      { "title": "一键成片", "desc": "智能剪辑模式，自动识别高光时刻" }
+    ],
+    "downloads": [
+      { "platform": "Windows", "url": "#" },
+      { "platform": "macOS", "url": "#" },
+      { "platform": "Android", "url": "#" }
+    ],
+    "changelog": [
+      { "version": "1.5.0", "date": "2024-08-10", "desc": "新增 AI 智能剪辑功能" },
+      { "version": "1.4.0", "date": "2024-07-01", "desc": "优化渲染性能，提升导出速度 40%" }
+    ]
+  },
+  {
+    "id": "finmusic",
+    "name": "FinMusic",
+    "tagline": "发现你的音乐宇宙",
+    "description": "海量曲库、智能推荐、高清音质，配合专属听歌模式和社交分享，让音乐陪伴每一个时刻。",
+    "icon": "🎵",
+    "screenshots": ["/assets/finmusic-1.png", "/assets/finmusic-2.png", "/assets/finmusic-3.png"],
+    "features": [
+      { "title": "海量曲库", "desc": "千万级曲库，新歌实时更新" },
+      { "title": "智能推荐", "desc": "AI 根据你的听歌习惯精准推荐" },
+      { "title": "Hi-Res 音质", "desc": "无损音质播放，沉浸式听觉体验" },
+      { "title": "社交分享", "desc": "一键分享歌单，发现同好" }
+    ],
+    "downloads": [
+      { "platform": "Android", "url": "#" },
+      { "platform": "iOS", "url": "#" }
+    ],
+    "changelog": [
+      { "version": "3.0.0", "date": "2024-08-15", "desc": "全新推荐引擎，新增 Hi-Res 音质" }
+    ]
+  },
+  {
+    "id": "finflow",
+    "name": "FinFlow",
+    "tagline": "灵感流转，效率倍增",
+    "description": "集笔记、任务、知识库于一体的生产力工具，支持双向链接、Markdown 编辑、团队协作，让知识形成网络，让想法落地成事。",
+    "icon": "📋",
+    "screenshots": ["/assets/finflow-1.png", "/assets/finflow-2.png"],
+    "features": [
+      { "title": "双向链接", "desc": "笔记之间自动建立关联，知识形成网络" },
+      { "title": "Markdown 编辑", "desc": "完整 Markdown 支持，写代码写公式都流畅" },
+      { "title": "团队协作", "desc": "实时协同编辑，权限精细化管理" },
+      { "title": "智能搜索", "desc": "全文搜索 + AI 语义检索，快速找到所需" }
+    ],
+    "downloads": [
+      { "platform": "Windows", "url": "#" },
+      { "platform": "macOS", "url": "#" },
+      { "platform": "Linux", "url": "#" },
+      { "platform": "Web", "url": "#" }
+    ],
+    "changelog": [
+      { "version": "2.3.0", "date": "2024-08-20", "desc": "新增 AI 语义搜索，优化双向链接展示" }
+    ]
+  }
+]

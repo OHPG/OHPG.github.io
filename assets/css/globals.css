@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ 设计令牌 ============ */
+:root {
+  /* 背景：蓝紫渐变，不再是纯黑 */
+  --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  --bg-surface: #1e1b4b;
+  --bg-card: rgba(30, 27, 75, 0.7);
+  --bg-card-hover: rgba(49, 46, 129, 0.8);
+
+  /* 品牌主色：亮紫蓝 */
+  --accent: #8b5cf6;
+  --accent-2: #06b6d4;
+  --accent-3: #f472b6;
+  --accent-glow: rgba(139, 92, 246, 0.5);
+
+  /* 高亮文字 */
+  --text-primary: #f0f0ff;
+  --text-muted: #c4b5fd;
+
+  /* 边框 */
+  --border: rgba(139, 92, 246, 0.25);
+
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+/* ============ 基础样式 ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  color: #f0f0ff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ============ 彩色渐变背景 ============ */
+.bg-gradient-hero {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(244, 114, 182, 0.25) 0%, transparent 45%),
+    linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+}
+
+/* 多彩渐变（按钮/CTA） */
+.bg-gradient-accent {
+  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 50%, #f472b6 100%);
+}
+
+/* 紫→青渐变（标题文字） */
+.text-gradient {
+  background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 彩色卡片背景（按颜色索引） */
+.bg-gradient-1 { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+.bg-gradient-2 { background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
+.bg-gradient-3 { background: linear-gradient(135deg, #f472b6, #ec4899); }
+.bg-gradient-4 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+
+/* 玻璃卡片 */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+/* ============ 组件基础类 ============ */
+.btn-primary {
+  @apply bg-gradient-accent text-white font-semibold py-2.5 px-6 rounded-lg
+         transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/30
+         hover:scale-105 active:scale-95 cursor-pointer;
+}
+
+.btn-outline {
+  @apply border-2 border-purple-500/50 text-purple-300 font-medium py-2.5 px-6 rounded-lg
+         transition-all duration-300 hover:bg-purple-500/10 hover:border-purple-400
+         active:scale-95 cursor-pointer;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1.5 bg-purple-500/20 text-purple-300
+         text-xs font-medium px-3 py-1.5 rounded-full border border-purple-500/40;
+}
+
+/* ============ 动画 ============ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* 文字渐变动画 */
+.animate-shimmer {
+  background: linear-gradient(90deg, #a78bfa, #06b6d4, #f472b6, #a78bfa);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}

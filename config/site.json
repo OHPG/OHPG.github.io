@@ -1,0 +1,15 @@
+{
+  "name": "OHPG",
+  "companyName": "洛阳星跃科技有限公司",
+  "slogan": "让创作与播放更简单",
+  "description": "OHPG 是洛阳星跃科技有限公司旗下的内容创作与播放平台，旗下 FinPlayer、FinVideo、FinMusic、FinFlow 等专业工具，覆盖音频、视频、音乐、知识管理全场景。",
+  "logo": "/assets/logo.png",
+  "footer": {
+    "copyright": "© 2026 洛阳星跃科技有限公司 OHPG. All rights reserved.",
+    "socialLinks": [
+      { "name": "微信公众号", "url": "/assets/wechat/wechat-qr.jpg", "type": "qr" },
+      { "name": "GitHub",  "url": "https://github.com/OHPG",     "type": "link" },
+      { "name": "Discord", "url": "https://discord.gg/8CuKeGV9q7",     "type": "link" }
+    ]
+  }
+}
