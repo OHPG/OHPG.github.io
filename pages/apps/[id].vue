@@ -1,44 +1,85 @@
 <template>
-  <div v-if="app" class="py-12">
-    <!-- 应用头部 -->
-    <div class="bg-gradient-hero border-b border-purple-500/20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div class="flex flex-col sm:flex-row items-start gap-6">
-          <div class="app-header-icon">
-            <span class="text-5xl sm:text-6xl">{{ app.icon }}</span>
+  <div>
+    <div v-if="!app" class="app-not-found">
+      <div class="text-6xl mb-4">📭</div>
+      <h2 class="text-2xl font-bold mb-3">应用未找到</h2>
+      <p class="text-text-muted mb-6">您访问的应用不存在或已被移除</p>
+      <NuxtLink to="/apps" class="btn-primary">
+        查看全部产品
+      </NuxtLink>
+    </div>
+
+    <div v-else>
+    <!-- ===== 顶部 Hero ===== -->
+    <section class="bg-gradient-hero border-b border-purple-500/20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="hero-row">
+          <!-- 左侧：图标 -->
+          <div class="hero-icon">
+            <span class="text-4xl sm:text-5xl">{{ app.icon }}</span>
           </div>
-          <div class="flex-1">
-            <div class="flex items-center gap-3 mb-2">
-              <h1 class="text-3xl sm:text-4xl font-bold">{{ app.name }}</h1>
-              <span class="badge">APP</span>
-            </div>
-            <p class="text-xl text-[#a78bfa] font-medium mb-3">
-              {{ app.tagline }}
-            </p>
-            <p class="text-text-muted max-w-2xl leading-relaxed">
-              {{ app.description }}
-            </p>
-            <div class="flex flex-wrap gap-3 mt-6">
-              <a
-                v-for="dl in app.downloads"
-                :key="dl.platform"
-                :href="dl.url"
-                target="_blank"
-                class="download-btn"
-              >
-                下载 {{ dl.platform }}
-              </a>
-            </div>
+
+          <!-- 中间：标题 + 一句话 -->
+          <div class="hero-text">
+            <h1 class="hero-name">{{ app.name }}</h1>
+            <p class="hero-short">{{ app.shortDesc }}</p>
+          </div>
+
+          <!-- 右侧：华为市场 + GitHub -->
+          <div class="hero-actions">
+            <a
+              v-if="app.downloads.find((d) => d.icon === 'huawei')"
+              :href="app.downloads.find((d) => d.icon === 'huawei').url"
+              target="_blank"
+              class="market-btn"
+            >
+              <span class="market-icon">🅷</span>
+              <span class="market-label">华为应用市场</span>
+            </a>
+            <a
+              v-if="app.isOpenSource"
+              :href="app.githubUrl"
+              target="_blank"
+              class="market-btn btn-github"
+            >
+              <span class="market-icon">🐙</span>
+              <span class="market-label">GitHub</span>
+            </a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
 
-      <!-- 功能亮点 -->
+      <!-- ===== 产品详情（可展开/折叠）===== -->
       <section>
-        <h2 class="section-title">核心功能</h2>
+        <div class="detail-header" @click="expanded = !expanded">
+          <h2 class="section-title">产品详情</h2>
+          <span class="expand-toggle">
+            <span class="toggle-text">{{ expanded ? '收起' : '展开全文' }}</span>
+            <svg
+              class="toggle-arrow"
+              :class="{ open: expanded }"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="detail-body" :class="{ open: expanded }">
+          <p class="detail-text">
+            {{ expanded ? app.fullDesc : app.fullDesc.slice(0, 120) + (app.fullDesc.length > 120 ? '...' : '') }}
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== 核心亮点 ===== -->
+      <section>
+        <h2 class="section-title">核心亮点</h2>
         <div class="feature-grid">
           <div
             v-for="(feature, index) in app.features"
@@ -52,109 +93,289 @@
         </div>
       </section>
 
-      <!-- 产品截图 -->
+      <!-- ===== 设备效果图 ===== -->
       <section>
         <h2 class="section-title">产品截图</h2>
         <ScreenGallery :screenshots="app.screenshots" />
       </section>
 
-      <!-- 版本更新 -->
-      <section v-if="app.changelog?.length">
-        <h2 class="section-title">版本更新</h2>
-        <div class="changelog">
+      <!-- ===== 用户评价 ===== -->
+      <section>
+        <h2 class="section-title">用户评价</h2>
+        <div class="reviews-grid">
           <div
-            v-for="item in app.changelog"
-            :key="item.version"
-            class="changelog-item"
+            v-for="(review, i) in app.reviews"
+            :key="i"
+            class="review-card"
           >
-            <div class="changelog-head">
-              <span class="version-badge">{{ item.version }}</span>
-              <span class="version-date">{{ item.date }}</span>
+            <div class="review-head">
+              <span class="review-avatar">{{ review.avatar }}</span>
+              <div class="review-meta">
+                <span class="review-name">{{ review.name }}</span>
+                <span class="review-stars">
+                  {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
+                </span>
+              </div>
             </div>
-            <p class="version-desc">{{ item.desc }}</p>
+            <p class="review-text">{{ review.text }}</p>
           </div>
         </div>
       </section>
-
-      <!-- 下载区域 -->
-      <section>
-        <h2 class="section-title">下载 {{ app.name }}</h2>
-        <div class="download-grid">
-          <a
-            v-for="dl in app.downloads"
-            :key="dl.platform"
-            :href="dl.url"
-            target="_blank"
-            class="download-card"
-          >
-            <span class="platform-icon">{{ platformIcon(dl.platform) }}</span>
-            <span class="platform-name">{{ dl.platform }}</span>
-            <svg class="platform-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8l-8 8-8-8" />
-            </svg>
-          </a>
-        </div>
-      </section>
+    </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 const route = useRoute()
-const apps = await import('@/config/apps.json')
-const app = apps.find((a: any) => a.id === route.params.id)
+const apps = (await import('@/config/apps.json')).default
 
-if (!app) {
-  abortNavigation('应用未找到')
-}
+// route.params.id 在 Nuxt 3 中可能是 string 或 string[]
+const paramId = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id
+const app = apps.find((a: any) => a.id === paramId)
 
-function platformIcon(platform: string): string {
+const expanded = ref(false)
+
+function marketIcon(icon: string): string {
   const map: Record<string, string> = {
-    Android: '🤖',
-    iOS: '🍎',
-    Windows: '🪟',
-    macOS: '💻',
-    Linux: '🐧',
-    Web: '🌐'
+    huawei: '🅷',
+    play: '▶️',
+    apple: '🍎',
+    windows: '🪟',
+    mac: '💻',
+    linux: '🐧',
+    web: '🌐'
   }
-  return map[platform] || '📦'
+  return map[icon] || '📦'
 }
 </script>
 
 <style scoped>
-.app-header-icon {
-  width: 88px;
-  height: 88px;
-  border-radius: 20px;
+/* ===== 404 兜底 ===== */
+.app-not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ===== Hero 区域 ===== */
+.hero-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .hero-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+.hero-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
   background: linear-gradient(135deg, #8b5cf6, #06b6d4);
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid rgba(139, 92, 246, 0.5);
-  flex-shrink: 0;
   box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
+  flex-shrink: 0;
 }
 
-.download-btn {
+@media (max-width: 640px) {
+  .hero-icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    margin: 0 auto;
+  }
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.hero-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.hero-tagline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hero-tag-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #a78bfa;
+}
+
+.hero-short {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .hero-name {
+    font-size: 1.5rem;
+  }
+
+  .hero-tagline {
+    align-items: center;
+  }
+
+  .hero-short {
+    font-size: 0.8rem;
+    max-width: 280px;
+  }
+}
+
+/* Hero 操作按钮 */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .hero-actions {
+    justify-content: center;
+  }
+}
+
+/* ===== 市场/下载按钮 ===== */
+.market-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.4);
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.35);
   color: #c4b5fd;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-decoration: none;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
-.download-btn:hover {
-  background: rgba(139, 92, 246, 0.3);
+@media (max-width: 640px) {
+  .market-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    gap: 0.35rem;
+  }
+}
+
+.market-btn:hover {
+  background: rgba(139, 92, 246, 0.25);
   border-color: rgba(139, 92, 246, 0.6);
+  color: #e9e0ff;
+  transform: translateY(-1px);
 }
 
+.market-btn.btn-github {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #f0f0ff;
+}
+
+.market-btn.btn-github:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.market-icon {
+  font-size: 1rem;
+}
+
+/* ===== 产品详情（展开/折叠）===== */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: rgba(30, 27, 75, 0.4);
+  transition: all 0.2s;
+}
+
+.detail-header:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  background: rgba(49, 46, 129, 0.5);
+}
+
+.expand-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a78bfa;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.detail-header:hover .expand-toggle {
+  color: #c4b5fd;
+}
+
+.toggle-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s;
+}
+
+.toggle-arrow.open {
+  transform: rotate(180deg);
+}
+
+.detail-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease, margin-top 0.35s ease;
+  background: rgba(30, 27, 75, 0.3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0 1rem;
+  margin-top: 0;
+}
+
+.detail-body.open {
+  max-height: 300px;
+  border-color: var(--border);
+  padding: 1rem;
+  margin-top: 0.5rem;
+}
+
+.detail-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ===== 通用 ===== */
 .section-title {
   font-size: 1.5rem;
   font-weight: 700;
@@ -162,10 +383,11 @@ function platformIcon(platform: string): string {
   margin-bottom: 1.25rem;
 }
 
+/* ===== 核心亮点 ===== */
 .feature-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 @media (min-width: 640px) {
@@ -178,7 +400,7 @@ function platformIcon(platform: string): string {
   background: rgba(30, 27, 75, 0.6);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1rem 1.25rem;
   position: relative;
   transition: all 0.3s;
 }
@@ -191,110 +413,92 @@ function platformIcon(platform: string): string {
 }
 
 .feature-num {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #a78bfa;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .feature-name {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
 }
 
 .feature-text {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   line-height: 1.5;
 }
 
-.changelog {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+/* ===== 用户评价 ===== */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
 }
 
-.changelog-item {
+@media (min-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.review-card {
   background: rgba(30, 27, 75, 0.6);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem;
+  transition: all 0.3s;
 }
 
-.changelog-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.version-badge {
-  background: rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid rgba(139, 92, 246, 0.4);
-}
-
-.version-date {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-
-.version-desc {
-  font-size: 0.875rem;
-  color: var(--text-primary);
-  line-height: 1.5;
-}
-
-.download-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-}
-
-@media (min-width: 640px) {
-  .download-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.download-card {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem;
-  background: rgba(30, 27, 75, 0.6);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  text-decoration: none;
-  color: var(--text-primary);
-  transition: all 0.2s;
-}
-
-.download-card:hover {
+.review-card:hover {
+  border-color: rgba(139, 92, 246, 0.5);
   background: rgba(49, 46, 129, 0.7);
-  border-color: rgba(139, 92, 246, 0.4);
-  transform: translateY(-2px);
 }
 
-.platform-icon {
-  font-size: 1.5rem;
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
 }
 
-.platform-name {
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.review-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
   flex: 1;
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
-.platform-arrow {
-  width: 16px;
-  height: 16px;
+.review-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.review-stars {
+  font-size: 0.75rem;
+  color: #fbbf24;
+  letter-spacing: 1px;
+}
+
+.review-text {
+  font-size: 0.85rem;
   color: var(--text-muted);
+  line-height: 1.6;
 }
 </style>

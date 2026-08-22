@@ -1,10 +1,13 @@
+import { defineNuxtConfig } from 'nuxt/config'
+
 export default defineNuxtConfig({
-  // 启用 SSR，SEO 友好
+  // 保留 SSR：独立部署时享受完整 SSR；
+  // nuxt generate 会预渲染所有页面为纯静态 HTML，GitHub Pages 也能用
   ssr: true,
 
-  // 纯静态导出，部署到任何 CDN
+  // GitHub Pages 用 static（纯静态），独立部署用 node-server（SSR）
   nitro: {
-    preset: 'node-server'
+    preset: process.env.NUXT_DEPLOY_PRESET ?? 'node-server'
   },
 
   devtools: { enabled: true },

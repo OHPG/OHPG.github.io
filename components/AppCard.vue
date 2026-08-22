@@ -12,7 +12,7 @@
           {{ app.tagline }}
         </p>
         <p class="app-desc">
-          {{ app.description.slice(0, 80) }}{{ app.description.length > 80 ? '...' : '' }}
+          {{ app.shortDesc.slice(0, 60) }}{{ app.shortDesc.length > 60 ? '...' : '' }}
         </p>
       </div>
       <div class="app-arrow">
@@ -29,7 +29,7 @@ interface AppInfo {
   id: string
   name: string
   tagline: string
-  description: string
+  shortDesc: string
   icon: string
 }
 

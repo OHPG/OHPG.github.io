@@ -3,91 +3,124 @@
     "id": "finplayer",
     "name": "FinPlayer",
     "tagline": "极致音视频播放体验",
-    "description": "支持 4K/HDR 播放，智能倍速，字幕同步，跨设备播放列表管理，让每一次播放都随心所欲。",
+    "shortDesc": "支持 4K/HDR 播放，智能倍速，字幕同步，跨设备播放列表管理。",
+    "fullDesc": "FinPlayer 是一款专业的音视频播放工具，支持 4K/HDR 视频流畅播放，0.25x-4x 智能倍速，多轨字幕实时同步，以及跨设备播放列表管理。无论是追剧、听书还是学习，FinPlayer 都能为你带来随心所欲的播放体验。内置智能字幕下载引擎，自动匹配字幕资源，让每一次播放都恰到好处。",
     "icon": "🎬",
-    "screenshots": ["/assets/finplayer-1.png", "/assets/finplayer-2.png", "/assets/finplayer-3.png"],
+    "screenshots": {
+      "phone": ["/assets/player/phone-1.svg", "/assets/player/phone-2.svg", "/assets/player/phone-3.svg"],
+      "tablet": ["/assets/player/tablet-1.svg", "/assets/player/tablet-2.svg"]
+    },
     "features": [
       { "title": "4K HDR 播放", "desc": "原生支持 4K/HDR 视频流畅播放" },
       { "title": "智能倍速", "desc": "0.25x - 4x 平滑倍速，听不清也能跟得上" },
       { "title": "字幕同步", "desc": "多轨字幕支持，自动下载，实时同步" },
       { "title": "跨设备续播", "desc": "播放进度云同步，换设备无缝衔接" }
     ],
+    "isOpenSource": false,
+    "githubUrl": "",
     "downloads": [
-      { "platform": "Android", "url": "#" },
-      { "platform": "iOS", "url": "#" },
-      { "platform": "Windows", "url": "#" },
-      { "platform": "macOS", "url": "#" }
+      { "platform": "AppGallery", "label": "华为应用市场", "url": "https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.player", "icon": "huawei" },
+      { "platform": "Android", "label": "Google Play", "url": "#", "icon": "play" },
+      { "platform": "iOS", "label": "App Store", "url": "#", "icon": "apple" },
+      { "platform": "Windows", "label": "Windows", "url": "#", "icon": "windows" },
+      { "platform": "macOS", "label": "macOS", "url": "#", "icon": "mac" }
     ],
-    "changelog": [
-      { "version": "2.1.0", "date": "2024-08-01", "desc": "新增 HDR 支持，优化倍速平滑度" },
-      { "version": "2.0.0", "date": "2024-06-15", "desc": "全新 UI 设计，新增播放列表功能" }
+    "reviews": [
+      { "avatar": "🎭", "name": "视频爱好者", "rating": 5, "text": "4K 播放非常流畅，倍速功能太实用了，追剧必备！" },
+      { "avatar": "🎵", "name": "学习达人", "rating": 5, "text": "字幕同步很准，看英文视频再也不用纠结了。" },
+      { "avatar": "💡", "name": "效率控", "rating": 4, "text": "跨设备续播很省心，希望能加更多主题色。" }
     ]
   },
   {
     "id": "finvideo",
     "name": "FinVideo",
     "tagline": "专业视频剪辑，人人可用",
-    "description": "从素材导入到成片输出，一站式视频编辑工具，支持多轨道剪辑、特效叠加、智能转场，让视频创作更高效。",
+    "shortDesc": "从素材导入到成片输出，一站式视频编辑，多轨道剪辑、智能转场。",
+    "fullDesc": "FinVideo 是一站式视频编辑工具，从素材导入到成片输出，全流程专业级体验。支持视频、音频、字幕、贴图多轨道自由编辑，AI 智能推荐转场效果一键应用，内置 200+ 特效模板拖拽即用。智能剪辑模式自动识别高光时刻，让不会剪辑的人也能快速做出大片。",
     "icon": "🎥",
-    "screenshots": ["/assets/finvideo-1.png", "/assets/finvideo-2.png"],
+    "screenshots": {
+      "phone": ["/assets/video/phone-1.svg", "/assets/video/phone-2.svg"],
+      "tablet": ["/assets/video/tablet-1.svg"]
+    },
     "features": [
       { "title": "多轨道剪辑", "desc": "视频、音频、字幕、贴图多轨道自由编辑" },
       { "title": "智能转场", "desc": "AI 智能推荐转场效果，一键应用" },
       { "title": "特效叠加", "desc": "内置 200+ 特效模板，拖拽即用" },
       { "title": "一键成片", "desc": "智能剪辑模式，自动识别高光时刻" }
     ],
+    "isOpenSource": false,
+    "githubUrl": "",
     "downloads": [
-      { "platform": "Windows", "url": "#" },
-      { "platform": "macOS", "url": "#" },
-      { "platform": "Android", "url": "#" }
+      { "platform": "AppGallery", "label": "华为应用市场", "url": "#", "icon": "huawei" },
+      { "platform": "Android", "label": "Google Play", "url": "#", "icon": "play" },
+      { "platform": "Windows", "label": "Windows", "url": "#", "icon": "windows" },
+      { "platform": "macOS", "label": "macOS", "url": "#", "icon": "mac" }
     ],
-    "changelog": [
-      { "version": "1.5.0", "date": "2024-08-10", "desc": "新增 AI 智能剪辑功能" },
-      { "version": "1.4.0", "date": "2024-07-01", "desc": "优化渲染性能，提升导出速度 40%" }
+    "reviews": [
+      { "avatar": "🎬", "name": "创作小白", "rating": 5, "text": "第一次用就剪出了不错的视频，智能转场真的好用！" },
+      { "avatar": "📹", "name": "短视频博主", "rating": 5, "text": "特效模板丰富，一键成片功能省太多时间了。" },
+      { "avatar": "🖥️", "name": "设计爱好者", "rating": 4, "text": "多轨道编辑很专业，希望能加更多音频滤镜。" }
     ]
   },
   {
     "id": "finmusic",
     "name": "FinMusic",
     "tagline": "发现你的音乐宇宙",
-    "description": "海量曲库、智能推荐、高清音质，配合专属听歌模式和社交分享，让音乐陪伴每一个时刻。",
+    "shortDesc": "海量曲库，智能推荐，Hi-Res 无损音质，陪伴每一个时刻。",
+    "fullDesc": "FinMusic 是一款智能音乐播放器，拥有千万级曲库实时更新，AI 根据你的听歌习惯精准推荐，支持 Hi-Res 无损音质播放，带来沉浸式听觉体验。专属听歌模式和社交分享功能，让你一键分享歌单，发现同好，让音乐陪伴每一个时刻。",
     "icon": "🎵",
-    "screenshots": ["/assets/finmusic-1.png", "/assets/finmusic-2.png", "/assets/finmusic-3.png"],
+    "screenshots": {
+      "phone": ["/assets/music/phone-1.svg", "/assets/music/phone-2.svg"],
+      "tablet": ["/assets/music/tablet-1.svg"]
+    },
     "features": [
       { "title": "海量曲库", "desc": "千万级曲库，新歌实时更新" },
       { "title": "智能推荐", "desc": "AI 根据你的听歌习惯精准推荐" },
       { "title": "Hi-Res 音质", "desc": "无损音质播放，沉浸式听觉体验" },
       { "title": "社交分享", "desc": "一键分享歌单，发现同好" }
     ],
+    "isOpenSource": false,
+    "githubUrl": "",
     "downloads": [
-      { "platform": "Android", "url": "#" },
-      { "platform": "iOS", "url": "#" }
+      { "platform": "AppGallery", "label": "华为应用市场", "url": "#", "icon": "huawei" },
+      { "platform": "Android", "label": "Google Play", "url": "#", "icon": "play" },
+      { "platform": "iOS", "label": "App Store", "url": "#", "icon": "apple" }
     ],
-    "changelog": [
-      { "version": "3.0.0", "date": "2024-08-15", "desc": "全新推荐引擎，新增 Hi-Res 音质" }
+    "reviews": [
+      { "avatar": "🎧", "name": "音乐发烧友", "rating": 5, "text": "Hi-Res 音质真的不一样，听感提升很明显。" },
+      { "avatar": "🎶", "name": "通勤族", "rating": 5, "text": "智能推荐越来越懂我，每天通勤都有新歌听。" },
+      { "avatar": "🎤", "name": "独立音乐人", "rating": 4, "text": "曲库全、音质好，希望能加歌词翻译功能。" }
     ]
   },
   {
     "id": "finflow",
     "name": "FinFlow",
     "tagline": "灵感流转，效率倍增",
-    "description": "集笔记、任务、知识库于一体的生产力工具，支持双向链接、Markdown 编辑、团队协作，让知识形成网络，让想法落地成事。",
+    "shortDesc": "集笔记、任务、知识库于一体，双向链接、Markdown、团队协作。",
+    "fullDesc": "FinFlow 是集笔记、任务、知识库于一体的生产力工具。支持双向链接让知识形成网络，完整 Markdown 编辑写代码写公式都流畅，实时协同编辑和权限精细化管理让团队协作更高效，全文搜索加 AI 语义检索帮你快速找到所需。让知识形成网络，让想法落地成事。",
     "icon": "📋",
-    "screenshots": ["/assets/finflow-1.png", "/assets/finflow-2.png"],
+    "screenshots": {
+      "phone": ["/assets/flow/phone-1.svg", "/assets/flow/phone-2.svg"],
+      "tablet": ["/assets/flow/tablet-1.svg"]
+    },
     "features": [
       { "title": "双向链接", "desc": "笔记之间自动建立关联，知识形成网络" },
       { "title": "Markdown 编辑", "desc": "完整 Markdown 支持，写代码写公式都流畅" },
       { "title": "团队协作", "desc": "实时协同编辑，权限精细化管理" },
       { "title": "智能搜索", "desc": "全文搜索 + AI 语义检索，快速找到所需" }
     ],
+    "isOpenSource": true,
+    "githubUrl": "https://github.com/OHPG/FinFlow",
     "downloads": [
-      { "platform": "Windows", "url": "#" },
-      { "platform": "macOS", "url": "#" },
-      { "platform": "Linux", "url": "#" },
-      { "platform": "Web", "url": "#" }
+      { "platform": "Windows", "label": "Windows", "url": "#", "icon": "windows" },
+      { "platform": "macOS", "label": "macOS", "url": "#", "icon": "mac" },
+      { "platform": "Linux", "label": "Linux", "url": "#", "icon": "linux" },
+      { "platform": "Web", "label": "Web 版", "url": "#", "icon": "web" }
     ],
-    "changelog": [
-      { "version": "2.3.0", "date": "2024-08-20", "desc": "新增 AI 语义搜索，优化双向链接展示" }
+    "reviews": [
+      { "avatar": "📝", "name": "效率控", "rating": 5, "text": "双向链接太棒了，知识真的形成了网络，找回信息很快。" },
+      { "avatar": "👩‍💻", "name": "开发者", "rating": 5, "text": "Markdown 编辑体验一流，写文档写代码一气呵成。" },
+      { "avatar": "🏢", "name": "团队主管", "rating": 4, "text": "团队协作很流畅，希望能加更多集成工具。" }
     ]
   }
 ]

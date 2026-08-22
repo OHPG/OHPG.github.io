@@ -4,6 +4,7 @@ node_modules/
 # Nuxt 构建产物
 dist/
 .nuxt/
+.output/
 
 # npm / pnpm / yarn 锁文件（按需保留一个）
 # package-lock.json

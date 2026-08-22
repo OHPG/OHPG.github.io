@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+  <rect width="320" height="200" fill="#1e1b4b"/>
+  <rect width="320" height="50" fill="#312e81"/>
+  <text x="20" y="32" fill="#a78bfa" font-size="12" font-family="sans-serif">播放列表</text>
+  <rect x="15" y="60" width="140" height="50" rx="6" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.5"/>
+  <text x="30" y="82" fill="#c4b5fd" font-size="9" font-family="sans-serif">🎬 我的收藏</text>
+  <text x="30" y="100" fill="#8b5cf6" font-size="8" font-family="sans-serif">23 个视频</text>
+  <rect x="165" y="60" width="140" height="50" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="0.5"/>
+  <text x="180" y="82" fill="#c4b5fd" font-size="9" font-family="sans-serif">⏱ 观看历史</text>
+  <text x="180" y="100" fill="#22d3ee" font-size="8" font-family="sans-serif">上次：1小时前</text>
+  <rect x="15" y="118" width="140" height="50" rx="6" fill="#0f172a" stroke="#f472b6" stroke-width="0.5"/>
+  <text x="30" y="140" fill="#c4b5fd" font-size="9" font-family="sans-serif">📥 离线缓存</text>
+  <text x="30" y="158" fill="#f472b6" font-size="8" font-family="sans-serif">4 个视频 (1.2GB)</text>
+  <rect x="165" y="118" width="140" height="50" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="0.5"/>
+  <text x="180" y="140" fill="#c4b5fd" font-size="9" font-family="sans-serif">👥 家人共享</text>
+  <text x="180" y="158" fill="#34d399" font-size="8" font-family="sans-serif">3 位家庭成员</text>
+  <rect x="15" y="175" width="290" height="18" rx="4" fill="#0f172a" stroke="#8b5cf6" stroke-width="0.3"/>
+  <text x="30" y="188" fill="#8b5cf6" font-size="7" font-family="sans-serif">云同步状态：已同步 · 最后更新 5分钟前</text>
+</svg>

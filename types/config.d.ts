@@ -6,7 +6,7 @@ export interface SiteConfig {
   logo: string
   footer: {
     copyright: string
-    socialLinks: Array<{ name: string; url: string }>
+    socialLinks: Array<{ name: string; url: string; type: 'link' | 'qr' }>
   }
 }
 
@@ -17,25 +17,34 @@ export interface AppFeature {
 
 export interface AppDownload {
   platform: string
+  label: string
   url: string
+  icon: 'huawei' | 'play' | 'apple' | 'windows' | 'mac' | 'linux' | 'web'
 }
 
-export interface AppChangelog {
-  version: string
-  date: string
-  desc: string
+export interface AppReview {
+  avatar: string
+  name: string
+  rating: number
+  text: string
 }
 
 export interface AppConfig {
   id: string
   name: string
   tagline: string
-  description: string
+  shortDesc: string
+  fullDesc: string
   icon: string
-  screenshots: string[]
+  screenshots: {
+    phone: string[]
+    tablet: string[]
+  }
   features: AppFeature[]
+  isOpenSource: boolean
+  githubUrl: string
   downloads: AppDownload[]
-  changelog?: AppChangelog[]
+  reviews: AppReview[]
 }
 
 declare module '@/config/site.json' {
