@@ -1,11 +1,11 @@
 <template>
   <div>
     <div v-if="!app" class="app-not-found">
-      <div class="text-6xl mb-4">📭</div>
-      <h2 class="text-2xl font-bold mb-3">应用未找到</h2>
-      <p class="text-text-muted mb-6">您访问的应用不存在或已被移除</p>
+      <div class="text-6xl mb-4">{{ site.notFoundApp.icon }}</div>
+      <h2 class="text-2xl font-bold mb-3">{{ site.notFoundApp.title }}</h2>
+      <p class="text-text-muted mb-6">{{ site.notFoundApp.message }}</p>
       <NuxtLink to="/apps" class="btn-primary">
-        查看全部产品
+        {{ site.notFoundApp.cta }}
       </NuxtLink>
     </div>
 
@@ -38,7 +38,7 @@
                 <path d="M4 8l4-4h8l4 4v8l-4 4H8l-4-4V8z" />
                 <path d="M9 12l2 2 4-4" />
               </svg>
-              <span class="market-label">华为应用市场</span>
+              <span class="market-label">{{ huaweiDownload?.label || '下载' }}</span>
             </a>
             <a
               v-if="app.githubUrl"
@@ -61,9 +61,9 @@
       <!-- ===== 产品详情（可展开/折叠）===== -->
       <section>
         <div class="detail-header" @click="expanded = !expanded">
-          <h2 class="section-title">产品详情</h2>
+          <h2 class="section-title">{{ site.sections.appDetail.productDetailTitle }}</h2>
           <span class="expand-toggle">
-            <span class="toggle-text">{{ expanded ? '收起' : '展开全文' }}</span>
+            <span class="toggle-text">{{ expanded ? site.sections.appDetail.expandOpen : site.sections.appDetail.expandClosed }}</span>
             <svg
               class="toggle-arrow"
               :class="{ open: expanded }"
@@ -85,7 +85,7 @@
 
       <!-- ===== 核心亮点 ===== -->
       <section>
-        <h2 class="section-title">核心亮点</h2>
+        <h2 class="section-title">{{ site.sections.appDetail.featuresTitle }}</h2>
         <div class="feature-grid">
           <div
             v-for="(feature, index) in app.features"
@@ -101,13 +101,13 @@
 
       <!-- ===== 设备效果图 ===== -->
       <section>
-        <h2 class="section-title">产品截图</h2>
+        <h2 class="section-title">{{ site.sections.appDetail.screenshotsTitle }}</h2>
         <ScreenGallery :screenshots="app.screenshots" />
       </section>
 
       <!-- ===== 用户评价 ===== -->
       <section>
-        <h2 class="section-title">用户评价</h2>
+        <h2 class="section-title">{{ site.sections.appDetail.reviewsTitle }}</h2>
         <div class="reviews-grid">
           <div
             v-for="(review, i) in app.reviews"
@@ -133,6 +133,8 @@
 </template>
 
 <script setup lang="ts">
+import site from '@/config/site.json'
+
 const route = useRoute()
 const apps = (await import('@/config/apps.json')).default
 
@@ -141,6 +143,7 @@ const paramId = Array.isArray(route.params.id) ? route.params.id[0] : route.para
 const app = apps.find((a: any) => a.id === paramId)
 
 const expanded = ref(false)
+const huaweiDownload = app?.downloads.find(d => d.icon === 'huawei')
 
 function marketIcon(icon: string): string {
   const map: Record<string, string> = {

@@ -10,7 +10,7 @@
               alt="OHPG"
               class="h-8 w-8 rounded-lg object-contain"
             />
-            <span class="text-lg font-bold text-gradient">OHPG</span>
+            <span class="text-lg font-bold text-gradient">{{ site.name }}</span>
           </div>
           <p class="text-sm text-text-muted">
             {{ site.companyName }}
@@ -19,28 +19,26 @@
 
         <!-- 产品 -->
         <div>
-          <h4 class="text-sm font-semibold text-gray-300 mb-3">产品</h4>
-          <ul class="space-y-2">
-            <li v-for="app in apps" :key="app.id">
-              <NuxtLink :to="`/apps/${app.id}`" class="text-sm text-text-muted hover:text-brand-300 transition-colors">
-                {{ app.name }}
-              </NuxtLink>
-            </li>
-          </ul>
+          <h4 class="text-sm font-semibold text-gray-300 mb-3">{{ site.footer.columns.productsTitle }}</h4>
+          <div v-if="apps.length <= 5" class="space-y-2">
+            <NuxtLink v-for="app in apps" :key="app.id" :to="`/apps/${app.id}`" class="text-sm text-text-muted hover:text-brand-300 transition-colors">
+              {{ app.name }}
+            </NuxtLink>
+          </div>
+          <div v-else class="grid grid-cols-2 gap-x-4 gap-y-2">
+            <NuxtLink v-for="app in apps" :key="app.id" :to="`/apps/${app.id}`" class="text-sm text-text-muted hover:text-brand-300 transition-colors">
+              {{ app.name }}
+            </NuxtLink>
+          </div>
         </div>
 
         <!-- 法律 -->
         <div>
-          <h4 class="text-sm font-semibold text-gray-300 mb-3">法律</h4>
+          <h4 class="text-sm font-semibold text-gray-300 mb-3">{{ site.footer.columns.legalTitle }}</h4>
           <ul class="space-y-2">
-            <li>
-              <a href="#" class="text-sm text-text-muted hover:text-brand-300 transition-colors">
-                隐私协议
-              </a>
-            </li>
-            <li>
-              <a href="#" class="text-sm text-text-muted hover:text-brand-300 transition-colors">
-                服务条款
+            <li v-for="link in site.footer.legalLinks" :key="link.label">
+              <a :href="link.url" class="text-sm text-text-muted hover:text-brand-300 transition-colors">
+                {{ link.label }}
               </a>
             </li>
           </ul>
@@ -48,7 +46,7 @@
 
         <!-- 社交 -->
         <div>
-          <h4 class="text-sm font-semibold text-gray-300 mb-3">关注我们</h4>
+          <h4 class="text-sm font-semibold text-gray-300 mb-3">{{ site.footer.columns.socialTitle }}</h4>
 
           <!-- 二维码：横向排列 -->
           <div class="qr-row">

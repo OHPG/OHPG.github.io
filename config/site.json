@@ -4,7 +4,83 @@
   "slogan": "鸿蒙初开，万物可能。",
   "description": "OHPG 是洛阳星跃科技有限公司旗下的内容创作与播放平台，旗下 FinPlayer、FinVideo、FinMusic、FinFlow 等专业工具，覆盖音频、视频、音乐、知识管理全场景。",
   "logo": "/assets/logo.png",
+  "hero": {
+    "badgeText": "OHPG 产品矩阵",
+    "headingPart1": "洛阳星跃科技",
+    "headingPart2": "让下载与播放更简单",
+    "subtitle": "多款专业工具，覆盖内容创作、播放、编辑、协作全场景。统一体验，专业级能力触手可及。",
+    "stats": [
+      { "value": "5+", "label": "专业产品" },
+      { "value": "10+", "label": "高级功能" },
+      { "value": "4K", "label": "高清画质" },
+      { "value": "10万+", "label": "用户信赖" }
+    ],
+    "ctas": [
+      { "label": "探索所有产品", "url": "/apps" },
+      { "label": "了解更多", "url": "#features" }
+    ]
+  },
+  "features": [
+    { "icon": "🚀", "title": "极致性能", "desc": "最小体积，最强功能" },
+    { "icon": "⚡", "title": "强大功能", "desc": "硬件加速渲染，4K、HDR、杜比视界完美支持" },
+    { "icon": "🔒", "title": "安全可靠", "desc": "用户数据全在本地，您的数据只属于您" },
+    { "icon": "🎨", "title": "统一设计", "desc": "遵循官方设计规范，手机、平板、PC、TV 都能用" }
+  ],
+  "sections": {
+    "features": {
+      "title": "为什么选择 OHPG",
+      "subtitle": "跨产品统一体验，专业级能力触手可及"
+    },
+    "allApps": {
+      "title": "全部产品",
+      "subtitle": "OHPG 旗下所有应用，总有一款适合您",
+      "sharedAbilitiesTitle": "全部产品共享能力"
+    },
+    "appDetail": {
+      "productDetailTitle": "产品详情",
+      "expandOpen": "收起",
+      "expandClosed": "展开全文",
+      "featuresTitle": "核心亮点",
+      "screenshotsTitle": "产品截图",
+      "reviewsTitle": "用户评价"
+    }
+  },
+  "sharedAbilities": [
+    { "icon": "⚡", "label": "硬件加速" },
+    { "icon": "🔒", "label": "数据加密" },
+    { "icon": "🔄", "label": "云同步" },
+    { "icon": "🎨", "label": "统一 UI" }
+  ],
+  "nav": {
+    "appsLabel": "应用",
+    "aboutLabel": "关于我们"
+  },
+  "notFoundApp": {
+    "icon": "📭",
+    "title": "应用未找到",
+    "message": "您访问的应用不存在或已被移除",
+    "cta": "查看全部产品"
+  },
+  "notFound404": {
+    "title": "页面未找到",
+    "message": "您访问的页面不存在或已被移动",
+    "cta": "返回首页"
+  },
+  "gallery": {
+    "phoneLabel": "手机截图",
+    "tabletLabel": "平板截图",
+    "fallbackLabel": "截图"
+  },
   "footer": {
+    "columns": {
+      "productsTitle": "产品",
+      "legalTitle": "法律",
+      "socialTitle": "关注我们"
+    },
+    "legalLinks": [
+      { "label": "隐私协议", "url": "/privacy" },
+      { "label": "服务条款", "url": "/terms" }
+    ],
     "copyright": "© 2026 洛阳星跃科技有限公司 OHPG. All rights reserved.",
     "socialLinks": [
       { "name": "微信公众号", "url": "/assets/qr/wechat.jpg", "type": "qr" },

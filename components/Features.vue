@@ -3,16 +3,16 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <h2 class="text-3xl sm:text-4xl font-bold mb-4">
-          为什么选择 <span class="text-gradient">OHPG</span>
+          {{ site.sections.features.title }}
         </h2>
         <p class="text-text-muted max-w-xl mx-auto">
-          跨产品统一体验，专业级能力触手可及
+          {{ site.sections.features.subtitle }}
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
         <div
-          v-for="(feature, index) in features"
+          v-for="(feature, index) in site.features"
           :key="index"
           class="feature-card"
         >
@@ -28,28 +28,7 @@
 </template>
 
 <script setup lang="ts">
-const features = [
-  {
-    icon: '⚡',
-    title: '强大功能',
-    desc: '硬件加速渲染，4K、HDR、杜比视界完美支持'
-  },
-  {
-    icon: '🔄',
-    title: '极致性能',
-    desc: '追求最小体积，实现最大功能'
-  },
-  {
-    icon: '🔒',
-    title: '安全可靠',
-    desc: '用户数据全在本地，您的数据只属于您'
-  },
-  {
-    icon: '🎨',
-    title: '统一设计',
-    desc: '遵循官方设计规范，手机、平板、PC、TV都能用'
-  }
-]
+import site from '@/config/site.json'
 
 const featureColors = [
   'linear-gradient(135deg, #8b5cf6, #6366f1)',

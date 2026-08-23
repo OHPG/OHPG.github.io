@@ -1,4 +1,10 @@
 import { defineNuxtConfig } from 'nuxt/config'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
+const site = JSON.parse(readFileSync(resolve(__dirname, 'config/site.json'), 'utf-8'))
 
 export default defineNuxtConfig({
   // 保留 SSR：独立部署时享受完整 SSR；
@@ -20,9 +26,9 @@ export default defineNuxtConfig({
     head: {
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
-      title: 'OHPG - 洛阳星跃科技 内容创作与播放平台',
+      title: `${site.name} - ${site.companyName}`,
       meta: [
-        { name: 'description', content: 'OHPG 是洛阳星跃科技有限公司旗下的内容创作与播放平台，涵盖 FinPlayer、FinVideo、FinMusic、FinFlow 等专业工具' },
+        { name: 'description', content: site.description },
         { property: 'og:type', content: 'website' },
         { name: 'theme-color', content: '#6366f1' }
       ],
