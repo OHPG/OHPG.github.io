@@ -16,8 +16,7 @@
         <div class="hero-row">
           <!-- 左侧：图标 -->
           <div class="hero-icon">
-            <img v-if="app.iconUrl" :src="app.iconUrl" :alt="app.name" class="hero-icon-img" />
-            <span v-else class="text-4xl sm:text-5xl">{{ app.icon }}</span>
+            <img :src="app.icon" :alt="app.name" class="hero-icon-img" />
           </div>
 
           <!-- 中间：标题 + 一句话 -->
@@ -106,16 +105,21 @@
       </section>
 
       <!-- ===== 用户评价 ===== -->
-      <section>
+      <section v-if="displayedReviews.length">
         <h2 class="section-title">{{ site.sections.appDetail.reviewsTitle }}</h2>
         <div class="reviews-grid">
           <div
-            v-for="(review, i) in app.reviews"
+            v-for="(review, i) in displayedReviews"
             :key="i"
             class="review-card"
           >
             <div class="review-head">
-              <span class="review-avatar">{{ review.avatar }}</span>
+              <span class="review-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                </svg>
+              </span>
               <div class="review-meta">
                 <span class="review-name">{{ review.name }}</span>
                 <span class="review-stars">
@@ -144,6 +148,13 @@ const app = apps.find((a: any) => a.id === paramId)
 
 const expanded = ref(false)
 const huaweiDownload = app?.downloads.find(d => d.icon === 'huawei')
+
+// 随机展示 3 条评论
+const displayedReviews = computed(() => {
+  if (!app?.reviews || app.reviews.length === 0) return []
+  const shuffled = [...app.reviews].sort(() => Math.random() - 0.5)
+  return shuffled.slice(0, 3)
+})
 
 function marketIcon(icon: string): string {
   const map: Record<string, string> = {
@@ -494,7 +505,12 @@ function marketIcon(icon: string): string {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  color: #a78bfa;
+}
+
+.review-avatar svg {
+  width: 20px;
+  height: 20px;
 }
 
 .review-meta {

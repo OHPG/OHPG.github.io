@@ -33,8 +33,7 @@ export interface SiteConfig {
   logo: string
   hero: {
     badgeText: string
-    headingPart1: string
-    headingPart2: string
+    heading: string
     subtitle: string
     stats: SiteStat[]
     ctas: SiteCta[]
@@ -105,7 +104,6 @@ export interface AppDownload {
 }
 
 export interface AppReview {
-  avatar: string
   name: string
   rating: number
   text: string
@@ -118,7 +116,6 @@ export interface AppConfig {
   shortDesc: string
   fullDesc: string
   icon: string
-  iconUrl: string
   screenshots: {
     phone: string[]
     tablet: string[]
@@ -127,7 +124,7 @@ export interface AppConfig {
   isOpenSource: boolean
   githubUrl: string
   downloads: AppDownload[]
-  reviews: AppReview[]
+  reviews?: AppReview[]
 }
 
 declare module '@/config/site.json' {

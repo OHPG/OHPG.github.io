@@ -9,9 +9,7 @@
         </div>
 
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-          <span class="text-white">{{ site.hero.headingPart1 }}</span>
-          <br class="hidden sm:block" />
-          <span class="text-gradient">{{ site.hero.headingPart2 }}</span>
+          <span class="text-gradient">{{ site.hero.heading }}</span>
         </h1>
 
         <p class="text-lg sm:text-xl text-text-muted max-w-2xl mx-auto mb-10 leading-relaxed">

@@ -58,12 +58,10 @@
                         @click="menuOpen = false"
                       >
                         <img
-                          v-if="app.iconUrl"
-                          :src="app.iconUrl"
+                          :src="app.icon"
                           :alt="app.name"
                           class="app-grid-icon"
                         />
-                        <span v-else class="app-grid-emoji">{{ app.icon }}</span>
                         <span class="app-grid-name">{{ app.name }}</span>
                       </NuxtLink>
                     </div>

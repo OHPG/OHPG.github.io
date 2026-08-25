@@ -2,8 +2,7 @@
   <NuxtLink :to="`/apps/${app.id}`" class="app-card group">
     <div class="card-inner">
       <div class="app-icon">
-        <img v-if="app.iconUrl" :src="app.iconUrl" :alt="app.name" class="app-icon-img" />
-        <span v-else class="text-2xl">{{ app.icon }}</span>
+        <img :src="app.icon" :alt="app.name" class="app-icon-img" />
       </div>
       <div class="app-content">
         <h3 class="app-name">
@@ -31,8 +30,7 @@ interface AppInfo {
   name: string
   tagline: string
   shortDesc: string
-  icon?: string
-  iconUrl?: string
+  icon: string
 }
 
 const props = defineProps<{
