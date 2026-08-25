@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AppCard Preview</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(139,92,246,.2), transparent 30%), linear-gradient(135deg, #0f172a, #1e1b4b 55%, #312e81);
+      color: #f0f0ff;
+      min-height: 100vh;
+      padding: 32px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .card {
+      background: rgba(30, 27, 75, 0.6);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: 20px;
+      padding: 1rem 1.15rem 0.9rem;
+      min-height: 198px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+    }
+    .header { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 4px; align-items: start; }
+    .name { grid-column: 1; grid-row: 1; font-size: 1.15rem; font-weight: 700; margin: 0; }
+    .tagline { grid-column: 1; grid-row: 2; margin: 0; font-size: 12px; line-height: 1.35; color: #c4b5fd; }
+    .icon { grid-column: 2; grid-row: 1 / span 2; align-self: end; width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, rgba(167,139,250,.26), rgba(6,182,212,.22)); display: grid; place-items: center; }
+    .icon span { font-size: 26px; }
+    .desc { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(226,232,240,.75); flex: 1; }
+    .footer { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 0.05rem; }
+    .line { height: 1px; flex: 1; background: linear-gradient(90deg, rgba(167,139,250,.85), rgba(6,182,212,.85)); opacity: .16; }
+    .arrow { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; color: rgba(226,232,240,.82); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <section class="card">
+      <div class="header">
+        <h2 class="name">FinFlow</h2>
+        <p class="tagline">精美海报，高清播放</p>
+        <div class="icon"><span>▶</span></div>
+      </div>
+      <p class="desc">添加 WebDAV、SMB，生成精美海报。连接 Jellyfin、Emby，直接播放。</p>
+      <div class="footer"><div class="line"></div><div class="arrow">›</div></div>
+    </section>
+    <section class="card">
+      <div class="header">
+        <h2 class="name">FinPlayer</h2>
+        <p class="tagline">全功能播放器，双层杜比视界首发</p>
+        <div class="icon"><span>▶</span></div>
+      </div>
+      <p class="desc">更大的右上角图标会把卡片重心抬起来，底部留白也会跟着变少。</p>
+      <div class="footer"><div class="line"></div><div class="arrow">›</div></div>
+    </section>
+    <section class="card">
+      <div class="header">
+        <h2 class="name">FinVideo</h2>
+        <p class="tagline">连接 Jellyfin、Emby、Plex 的高清播放器</p>
+        <div class="icon"><span>▶</span></div>
+      </div>
+      <p class="desc">这个版本保持三列基准，图标放大后，整卡会更饱满，但不会像四列那样窄。</p>
+      <div class="footer"><div class="line"></div><div class="arrow">›</div></div>
+    </section>
+  </div>
+</body>
+</html>

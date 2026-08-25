@@ -27,7 +27,7 @@
   {
     "id": "finplayer",
     "name": "FinPlayer",
-    "tagline": "全功能播放器，双层杜比视界首发",
+    "tagline": "SMB、DAV、IPTV播放器",
     "shortDesc": "支持几乎所有视频格式，4K、HDR、杜比视界流畅播放，网络存储直连。",
     "fullDesc": "FinPlayer 是一款全功能视频播放器，首发支持双层杜比视界（P5、P7、P8）。支持几乎所有视频格式，4K 超高清流畅播放，HDR 完美呈现。内置 WebDAV、SMB 网络存储，AVC、HEVC 硬件加速，多格式音轨与字幕，以及亮度、音量、进度等手势操作，带来随心所欲的播放体验。",
     "icon": "/assets/player/icon.png",

@@ -5,10 +5,10 @@
 /* ============ 设计令牌 ============ */
 :root {
   /* 背景：蓝紫渐变，不再是纯黑 */
-  --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  --bg-primary: linear-gradient(135deg, #0f172a 0%, #1e1b4b 48%, #312e81 100%);
   --bg-surface: #1e1b4b;
-  --bg-card: rgba(30, 27, 75, 0.7);
-  --bg-card-hover: rgba(49, 46, 129, 0.8);
+  --bg-card: rgba(30, 27, 75, 0.72);
+  --bg-card-hover: rgba(49, 46, 129, 0.84);
 
   /* 品牌主色：亮紫蓝 */
   --accent: #8b5cf6;
@@ -39,7 +39,11 @@ html {
 }
 
 body {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(139, 92, 246, 0.24) 0%, transparent 28%),
+    radial-gradient(circle at 82% 14%, rgba(6, 182, 212, 0.18) 0%, transparent 24%),
+    radial-gradient(circle at 50% 84%, rgba(244, 114, 182, 0.14) 0%, transparent 30%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 48%, #312e81 100%);
   color: #f0f0ff;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
@@ -50,9 +54,9 @@ body {
 /* ============ 彩色渐变背景 ============ */
 .bg-gradient-hero {
   background:
-    radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.35) 0%, transparent 40%),
-    radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.3) 0%, transparent 40%),
-    radial-gradient(circle at 50% 80%, rgba(244, 114, 182, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 16% 18%, rgba(139, 92, 246, 0.42) 0%, transparent 34%),
+    radial-gradient(circle at 80% 28%, rgba(6, 182, 212, 0.34) 0%, transparent 32%),
+    radial-gradient(circle at 50% 80%, rgba(244, 114, 182, 0.24) 0%, transparent 40%),
     linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
 }
 
