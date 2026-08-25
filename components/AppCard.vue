@@ -1,20 +1,16 @@
 <template>
   <NuxtLink :to="`/apps/${app.id}`" class="app-card group">
     <div class="card-inner">
-      <div class="app-icon">
-        <img :src="app.icon" :alt="app.name" class="app-icon-img" />
+      <div class="app-header">
+        <div class="app-title-wrap">
+          <h3 class="app-name">{{ app.name }}</h3>
+          <p class="app-tagline">{{ app.tagline }}</p>
+        </div>
+        <div class="app-icon">
+          <img :src="app.icon" :alt="app.name" class="app-icon-img" />
+        </div>
       </div>
-      <div class="app-content">
-        <h3 class="app-name">
-          {{ app.name }}
-        </h3>
-        <p class="app-tagline">
-          {{ app.tagline }}
-        </p>
-        <p class="app-desc">
-          {{ app.shortDesc.slice(0, 60) }}{{ app.shortDesc.length > 60 ? '...' : '' }}
-        </p>
-      </div>
+      <p class="app-desc">{{ app.shortDesc }}</p>
       <div class="app-arrow">
         <svg class="w-4 h-4 text-text-muted group-hover:text-brand-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />

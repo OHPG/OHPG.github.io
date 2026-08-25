@@ -57,28 +57,11 @@
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
 
-      <!-- ===== 产品详情（可展开/折叠）===== -->
+      <!-- ===== 产品详情 ===== -->
       <section>
-        <div class="detail-header" @click="expanded = !expanded">
-          <h2 class="section-title">{{ site.sections.appDetail.productDetailTitle }}</h2>
-          <span class="expand-toggle">
-            <span class="toggle-text">{{ expanded ? site.sections.appDetail.expandOpen : site.sections.appDetail.expandClosed }}</span>
-            <svg
-              class="toggle-arrow"
-              :class="{ open: expanded }"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </span>
-        </div>
-
-        <div class="detail-body" :class="{ open: expanded }">
-          <p class="detail-text">
-            {{ expanded ? app.fullDesc : app.fullDesc.slice(0, 120) + (app.fullDesc.length > 120 ? '...' : '') }}
-          </p>
+        <h2 class="section-title">{{ site.sections.appDetail.productDetailTitle }}</h2>
+        <div class="detail-body">
+          <p class="detail-text">{{ app.fullDesc }}</p>
         </div>
       </section>
 
@@ -146,7 +129,6 @@ const apps = (await import('@/config/apps.json')).default
 const paramId = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id
 const app = apps.find((a: any) => a.id === paramId)
 
-const expanded = ref(false)
 const huaweiDownload = app?.downloads.find(d => d.icon === 'huawei')
 
 // 随机展示 3 条评论
@@ -339,71 +321,19 @@ function marketIcon(icon: string): string {
   flex-shrink: 0;
 }
 
-/* ===== 产品详情（展开/折叠）===== */
-.detail-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  margin-bottom: 0.5rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: rgba(30, 27, 75, 0.4);
-  transition: all 0.2s;
-}
-
-.detail-header:hover {
-  border-color: rgba(139, 92, 246, 0.5);
-  background: rgba(49, 46, 129, 0.5);
-}
-
-.expand-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: #a78bfa;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.detail-header:hover .expand-toggle {
-  color: #c4b5fd;
-}
-
-.toggle-arrow {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.3s;
-}
-
-.toggle-arrow.open {
-  transform: rotate(180deg);
-}
-
+/* ===== 产品详情 ===== */
 .detail-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s ease, padding 0.35s ease, margin-top 0.35s ease;
-  background: rgba(30, 27, 75, 0.3);
-  border: 1px solid transparent;
+  background: rgba(30, 27, 75, 0.4);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0 1rem;
-  margin-top: 0;
-}
-
-.detail-body.open {
-  max-height: 300px;
-  border-color: var(--border);
-  padding: 1rem;
-  margin-top: 0.5rem;
+  padding: 1rem 1.25rem;
 }
 
 .detail-text {
   font-size: 0.9rem;
   color: var(--text-muted);
-  line-height: 1.7;
+  line-height: 1.8;
+  margin: 0;
 }
 
 /* ===== 通用 ===== */
