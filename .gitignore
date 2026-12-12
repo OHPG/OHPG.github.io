@@ -27,6 +27,9 @@ yarn.lock
 .env.local
 .env.*.local
 
+# ===== 部署本地配置（含服务器地址/SSH 信息，禁止提交）=====
+/local.properties
+
 # ===== 日志 =====
 *.log
 npm-debug.log*
