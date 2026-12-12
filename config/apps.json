@@ -7,8 +7,8 @@
     "fullDesc": "FinFlow 是一款面向影视爱好者的个人媒体库管理与播放应用，帮助你将散落在各处的视频资源统一管理、优雅浏览、高品质播放。",
     "icon": "/assets/flow/icon.png",
     "screenshots": {
-      "phone": ["/assets/flow/phone-1.svg", "/assets/flow/phone-2.svg"],
-      "tablet": ["/assets/flow/tablet-1.svg"]
+      "phone": ["/assets/flow/phone01.jpg", "/assets/flow/phone02.jpg", "/assets/flow/phone03.jpg", "/assets/flow/phone04.jpg", "/assets/flow/phone05.jpg"],
+      "tablet": ["/assets/flow/pad01.jpg", "/assets/flow/pad02.jpg", "/assets/flow/pad03.jpg", "/assets/flow/pad04.jpg", "/assets/flow/pad05.jpg"]
     },
     "features": [
       { "title": "媒体库", "desc": "Jellyfin、Emby、Plex，多种媒体库支持。" },
@@ -32,8 +32,8 @@
     "fullDesc": "FinPlayer 是一款全功能视频播放器，首发支持双层杜比视界（P5、P7、P8）。支持几乎所有视频格式，4K 超高清流畅播放，HDR 完美呈现。内置 WebDAV、SMB 网络存储，AVC、HEVC 硬件加速，多格式音轨与字幕，以及亮度、音量、进度等手势操作，带来随心所欲的播放体验。",
     "icon": "/assets/player/icon.png",
     "screenshots": {
-      "phone": ["/assets/player/phone-1.svg", "/assets/player/phone-2.svg", "/assets/player/phone-3.svg"],
-      "tablet": ["/assets/player/tablet-1.svg", "/assets/player/tablet-2.svg"]
+      "phone": ["/assets/player/phone01.jpg", "/assets/player/phone02.jpg", "/assets/player/phone03.jpg", "/assets/player/phone04.jpg", "/assets/player/phone05.jpg"],
+      "tablet": ["/assets/player/pad01.jpg", "/assets/player/pad02.jpg", "/assets/player/pad03.jpg", "/assets/player/pad04.jpg", "/assets/player/pad05.jpg"]
     },
     "features": [
       { "title": "4K、HDR", "desc": "4K 超高清播放，首发双层杜比视界（P5、P7、P8），HDR VIVID 完美呈现" },
@@ -59,8 +59,8 @@
     "fullDesc": "FinDown 是一款基于 Transmission 内核的全功能下载工具。支持 BT、PT 下载，HLS 流媒体下载、合并与格式转换。远程连接 Qbittorrent、Transmission、Bigly、aria2 等主流下载管理器，随时随地掌控下载任务。全平台覆盖，一次管理，处处可用。",
     "icon": "/assets/down/icon.png",
     "screenshots": {
-      "phone": ["/assets/down/phone-1.svg", "/assets/down/phone-2.svg"],
-      "tablet": ["/assets/down/tablet-1.svg"]
+      "phone": ["/assets/down/phone01.jpg", "/assets/down/phone02.jpg", "/assets/down/phone03.jpg", "/assets/down/phone04.jpg", "/assets/down/phone05.jpg"],
+      "tablet": ["/assets/down/pad01.jpg", "/assets/down/pad02.jpg", "/assets/down/pad03.jpg", "/assets/down/pad04.jpg", "/assets/down/pad05.jpg"]
     },
     "features": [
       { "title": "Transmission 内核", "desc": "基于 Transmission 内核，稳定高效，原生支持 BitTorrent 协议" },
@@ -84,8 +84,8 @@
     "fullDesc": "FinBook 是一款简洁优雅的电子阅读器。支持本地电子书导入与 Komga 协议远程书库，全面覆盖 PDF、EPUB 等主流格式。章节跳转、字体设置、主题定义让阅读体验随心定制，夜间模式呵护双眼，深夜读书更舒心。",
     "icon": "/assets/book/icon.png",
     "screenshots": {
-      "phone": ["/assets/book/phone-1.svg", "/assets/book/phone-2.svg"],
-      "tablet": ["/assets/book/tablet-1.svg"]
+      "phone": ["/assets/book/phone01.jpg", "/assets/book/phone02.jpg", "/assets/book/phone03.jpg", "/assets/book/phone04.jpg", "/assets/book/phone05.jpg"],
+      "tablet": ["/assets/book/pad01.jpg", "/assets/book/pad02.jpg", "/assets/book/pad03.jpg", "/assets/book/pad04.jpg", "/assets/book/pad05.jpg"]
     },
     "features": [
       { "title": "本地 & 远程书库", "desc": "支持本地电子书导入与 Komga 协议，远程书库一键同步" },
@@ -110,8 +110,8 @@
     "fullDesc": "FinVideo 是一款支持 Jellyfin、Emby、Plex 的高清视频播放器。支持各种主流视频格式与音轨字幕，4K、HDR、杜比视界完美呈现。手势快捷调整亮度、音量、进度，夜间模式呵护双眼，倍速控制随心切换，追剧观影更自在。",
     "icon": "/assets/video/icon.png",
     "screenshots": {
-      "phone": ["/assets/video/phone-1.svg", "/assets/video/phone-2.svg"],
-      "tablet": ["/assets/video/tablet-1.svg"]
+      "phone": ["/assets/video/phone01.jpg", "/assets/video/phone02.jpg", "/assets/video/phone03.jpg", "/assets/video/phone04.jpg", "/assets/video/phone05.jpg"],
+      "tablet": ["/assets/video/pad01.jpg", "/assets/video/pad02.jpg", "/assets/video/pad03.jpg"]
     },
     "features": [
       { "title": "媒体服务器", "desc": "连接 Jellyfin、Emby、Plex，远程媒体库随开随看" },
@@ -135,8 +135,7 @@
     "fullDesc": "FinMusic 是一款支持 Jellyfin 协议的音乐播放器。支持多服务器、多地址、多用户自由切换，边播边缓存节省流量。媒体中心与系统通知栏快捷操作，夜间模式呵护双眼，让聆听随时随地更自在。",
     "icon": "/assets/music/icon.png",
     "screenshots": {
-      "phone": ["/assets/music/phone-1.svg", "/assets/music/phone-2.svg"],
-      "tablet": ["/assets/music/tablet-1.svg"]
+      "phone": ["/assets/music/phone01.jpg", "/assets/music/phone02.jpg", "/assets/music/phone03.jpg", "/assets/music/phone04.jpg", "/assets/music/phone05.jpg"]
     },
     "features": [
       { "title": "Jellyfin 协议", "desc": "连接 Jellyfin 媒体服务器，音乐库一键同步" },
