@@ -41,13 +41,25 @@
         <Carousel :key="currentTab.key" v-bind="currentTab.key === 'phone' ? phoneConfig : tabletConfig">
           <Slide v-for="(src, index) in currentTab.items" :key="index" :index="index">
             <div class="gallery-item">
-              <div class="screen-frame" :class="currentTab.key === 'phone' ? 'phone-frame' : 'tablet-frame'">
+              <div
+                class="screen-frame"
+                :class="currentTab.key === 'phone' ? 'phone-frame' : 'tablet-frame'"
+                @click="openLightbox(index)"
+              >
                 <img
                   :src="src"
                   :alt="`${currentTab.label} ${index + 1}`"
                   class="slide-image"
                   @error="handleImageError"
                 />
+                <span class="zoom-hint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round" />
+                    <line x1="11" y1="8" x2="11" y2="14" stroke-linecap="round" />
+                    <line x1="8" y1="11" x2="14" y2="11" stroke-linecap="round" />
+                  </svg>
+                </span>
               </div>
             </div>
           </Slide>
@@ -57,6 +69,65 @@
         </Carousel>
       </ClientOnly>
     </section>
+
+    <!-- 全屏灯箱：查看大图、左右切换 -->
+    <Teleport to="body">
+      <Transition name="lightbox-fade">
+        <div
+          v-if="lightboxOpen"
+          class="lightbox"
+          role="dialog"
+          aria-modal="true"
+          @click.self="closeLightbox"
+        >
+          <!-- 关闭 -->
+          <button class="lb-btn lb-close" aria-label="关闭" @click="closeLightbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- 上一张 -->
+          <button
+            v-if="lightboxItems.length > 1"
+            class="lb-btn lb-prev"
+            aria-label="上一张"
+            @click.stop="prevImage"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- 大图 -->
+          <div class="lb-stage" @click.self="closeLightbox">
+            <img
+              :key="lightboxIndex"
+              :src="lightboxItems[lightboxIndex]"
+              :alt="`${currentTab?.label ?? ''} ${lightboxIndex + 1}`"
+              class="lb-image"
+            />
+          </div>
+
+          <!-- 下一张 -->
+          <button
+            v-if="lightboxItems.length > 1"
+            class="lb-btn lb-next"
+            aria-label="下一张"
+            @click.stop="nextImage"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- 计数 -->
+          <div v-if="lightboxItems.length > 1" class="lb-counter">
+            {{ lightboxIndex + 1 }} / {{ lightboxItems.length }}
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -118,6 +189,56 @@ const tabletConfig = {
   gap: isMobile() ? 12 : 16,
   snapAlign: 'center' as const,
 }
+
+// ===== 全屏灯箱 =====
+const lightboxOpen = ref(false)
+const lightboxIndex = ref(0)
+const lightboxItems = ref<string[]>([])
+
+function openLightbox(index: number) {
+  lightboxItems.value = [...(currentTab.value?.items ?? [])]
+  lightboxIndex.value = index
+  lightboxOpen.value = true
+}
+
+function closeLightbox() {
+  lightboxOpen.value = false
+}
+
+function nextImage() {
+  if (!lightboxItems.value.length) return
+  lightboxIndex.value = (lightboxIndex.value + 1) % lightboxItems.value.length
+}
+
+function prevImage() {
+  if (!lightboxItems.value.length) return
+  lightboxIndex.value =
+    (lightboxIndex.value - 1 + lightboxItems.value.length) % lightboxItems.value.length
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (!lightboxOpen.value) return
+  if (e.key === 'Escape') closeLightbox()
+  else if (e.key === 'ArrowRight') nextImage()
+  else if (e.key === 'ArrowLeft') prevImage()
+}
+
+// 打开时锁定页面滚动并监听键盘
+watch(lightboxOpen, (open) => {
+  if (!process.client) return
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+onMounted(() => {
+  if (process.client) window.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+  if (process.client) {
+    window.removeEventListener('keydown', onKeydown)
+    document.body.style.overflow = ''
+  }
+})
 
 function handleImageError(e: Event) {
   const target = e.target as HTMLImageElement
@@ -209,10 +330,40 @@ function handleImageError(e: Event) {
 }
 
 .screen-frame {
+  position: relative;
   border-radius: 12px;
   overflow: hidden;
   background: #0f172a;
   border: 1px solid var(--border);
+  cursor: zoom-in;
+}
+
+/* 悬停放大镜提示 */
+.zoom-hint {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  color: #e9e0ff;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.zoom-hint svg {
+  width: 16px;
+  height: 16px;
+}
+
+.screen-frame:hover .zoom-hint {
+  opacity: 1;
 }
 
 /* 手机：竖屏 9:16 */
@@ -243,5 +394,124 @@ function handleImageError(e: Event) {
 
 :deep(.carousel__track) {
   will-change: transform;
+}
+
+/* ===== 全屏灯箱 ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  background: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.lb-stage {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.lb-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.lb-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(30, 27, 75, 0.55);
+  color: #f0f0ff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  z-index: 2;
+}
+
+.lb-btn:hover {
+  background: rgba(139, 92, 246, 0.35);
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.lb-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.lb-close {
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.lb-prev,
+.lb-next {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.lb-prev { left: 1rem; }
+.lb-next { right: 1rem; }
+
+.lb-prev:hover,
+.lb-next:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+.lb-counter {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(30, 27, 75, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e9e0ff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* 淡入淡出过渡 */
+.lightbox-fade-enter-active,
+.lightbox-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.lightbox-fade-enter-from,
+.lightbox-fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 1rem;
+  }
+  .lb-prev,
+  .lb-next {
+    width: 42px;
+    height: 42px;
+  }
+  .lb-btn svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 </style>
