@@ -83,7 +83,17 @@
       </div>
 
       <div class="mt-8 pt-6 border-t border-purple-500/20 text-center text-sm text-text-muted">
-        {{ site.footer.copyright }}
+        <p>{{ site.footer.copyright }}</p>
+        <p class="mt-2">
+          <a
+            href="https://beian.miit.gov.cn"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-brand-300 transition-colors"
+          >
+            豫ICP备2026053550号
+          </a>
+        </p>
       </div>
     </div>
 
