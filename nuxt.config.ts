@@ -18,6 +18,16 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
+  // 开发环境：放开 Vite 文件系统访问范围，避免 vite-node 在 SSR 阶段
+  // 加载 node_modules 模块时被 fs.allow 限制返回 403
+  vite: {
+    server: {
+      fs: {
+        strict: false
+      }
+    }
+  },
+
   modules: [
     '@nuxtjs/tailwindcss'
   ],

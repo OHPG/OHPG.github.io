@@ -137,19 +137,6 @@ const displayedReviews = computed(() => {
   const shuffled = [...app.reviews].sort(() => Math.random() - 0.5)
   return shuffled.slice(0, 3)
 })
-
-function marketIcon(icon: string): string {
-  const map: Record<string, string> = {
-    huawei: '🅷',
-    play: '▶️',
-    apple: '🍎',
-    windows: '🪟',
-    mac: '💻',
-    linux: '🐧',
-    web: '🌐'
-  }
-  return map[icon] || '📦'
-}
 </script>
 
 <style scoped>

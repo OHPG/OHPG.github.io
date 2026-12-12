@@ -121,8 +121,7 @@ export interface AppConfig {
     tablet: string[]
   }
   features: AppFeature[]
-  isOpenSource: boolean
-  githubUrl: string
+  githubUrl?: string
   downloads: AppDownload[]
   reviews?: AppReview[]
 }
