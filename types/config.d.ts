@@ -135,3 +135,9 @@ declare module '@/config/apps.json' {
   const value: AppConfig[]
   export default value
 }
+
+// 以 ?raw 文本形式导入的 Markdown 文件
+declare module '*.md?raw' {
+  const content: string
+  export default content
+}

@@ -37,6 +37,11 @@ jobs:
       - name: Generate static site
         run: npm run build:pages
 
+      # GitHub Pages 默认用 Jekyll 处理，会忽略下划线开头的目录（Nuxt 的 _nuxt/ 资源）。
+      # 加 .nojekyll 关闭该处理，确保静态资源可访问。
+      - name: Disable Jekyll processing
+        run: touch .output/public/.nojekyll
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
