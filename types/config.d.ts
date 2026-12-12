@@ -126,12 +126,12 @@ export interface AppConfig {
   reviews?: AppReview[]
 }
 
-declare module '@/config/site.json' {
+declare module '~~/config/site.json' {
   const value: SiteConfig
   export default value
 }
 
-declare module '@/config/apps.json' {
+declare module '~~/config/apps.json' {
   const value: AppConfig[]
   export default value
 }

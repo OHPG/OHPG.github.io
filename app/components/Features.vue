@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import site from '@/config/site.json'
+import site from '~~/config/site.json'
 
 const featureColors = [
   'linear-gradient(135deg, #8b5cf6, #6366f1)',

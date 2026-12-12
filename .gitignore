@@ -8,6 +8,7 @@ node_modules/
 .output/
 .nitro/
 dist/
+dist
 .data/
 
 # ===== 缓存 =====

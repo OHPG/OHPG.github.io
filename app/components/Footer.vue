@@ -136,8 +136,8 @@
 </template>
 
 <script setup lang="ts">
-import site from '@/config/site.json'
-import apps from '@/config/apps.json'
+import site from '~~/config/site.json'
+import apps from '~~/config/apps.json'
 
 const socialLinks = site.footer.socialLinks as Array<{ name: string; url: string; type: 'link' | 'qr' }>
 const qrs = socialLinks.filter((s) => s.type === 'qr')

@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import site from '@/config/site.json'
+import site from '~~/config/site.json'
 
 const statColors = [
   'linear-gradient(135deg, #a78bfa, #8b5cf6)',

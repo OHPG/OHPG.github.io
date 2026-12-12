@@ -29,7 +29,7 @@
           <div class="hero-actions">
             <a
               v-if="app.downloads.find((d) => d.icon === 'huawei')?.url"
-              :href="app.downloads.find((d) => d.icon === 'huawei').url"
+              :href="app.downloads.find((d) => d.icon === 'huawei')?.url"
               target="_blank"
               class="market-btn"
             >
@@ -130,14 +130,15 @@
 </template>
 
 <script setup lang="ts">
-import site from '@/config/site.json'
+import site from '~~/config/site.json'
+import type { AppConfig } from '~~/types/config'
 
 const route = useRoute()
-const apps = (await import('@/config/apps.json')).default
+const apps = (await import('~~/config/apps.json')).default as AppConfig[]
 
-// route.params.id 在 Nuxt 3 中可能是 string 或 string[]
+// route.params.id 在 Nuxt 4 中可能是 string 或 string[]
 const paramId = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id
-const app = apps.find((a: any) => a.id === paramId)
+const app = apps.find((a) => a.id === paramId)
 
 const huaweiDownload = app?.downloads.find(d => d.icon === 'huawei')
 

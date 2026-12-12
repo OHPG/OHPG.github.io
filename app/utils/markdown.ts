@@ -64,8 +64,8 @@ export function renderMarkdown(source: string): string {
     const heading = /^(#{1,6})\s+(.*)$/.exec(trimmed)
     if (heading) {
       flushList()
-      const level = heading[1].length
-      html.push(`<h${level}>${renderInline(heading[2])}</h${level}>`)
+      const level = heading[1]!.length
+      html.push(`<h${level}>${renderInline(heading[2]!)}</h${level}>`)
       continue
     }
 
@@ -74,7 +74,7 @@ export function renderMarkdown(source: string): string {
     if (ordered) {
       if (listType && listType !== 'ol') flushList()
       listType = 'ol'
-      listItems.push(renderInline(ordered[1]))
+      listItems.push(renderInline(ordered[1]!))
       continue
     }
 
@@ -83,7 +83,7 @@ export function renderMarkdown(source: string): string {
     if (unordered) {
       if (listType && listType !== 'ul') flushList()
       listType = 'ul'
-      listItems.push(renderInline(unordered[1]))
+      listItems.push(renderInline(unordered[1]!))
       continue
     }
 

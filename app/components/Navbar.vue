@@ -102,13 +102,13 @@
 </template>
 
 <script setup lang="ts">
-import site from '@/config/site.json'
-import apps from '@/config/apps.json'
+import site from '~~/config/site.json'
+import apps from '~~/config/apps.json'
 
 const menuOpen = ref(false)
 const menuPanel = ref<HTMLElement | null>(null)
 const subMenus = ref({ apps: true, about: false })
-const isDesktop = ref(process.client && window.innerWidth >= 768)
+const isDesktop = ref(import.meta.client && window.innerWidth >= 768)
 
 const sectionAppsLabel = site.nav.appsLabel
 const sectionAboutLabel = site.nav.aboutLabel
@@ -124,14 +124,14 @@ function closeMenu() {
 }
 
 // 监听窗口大小变化
-if (process.client) {
+if (import.meta.client) {
   window.addEventListener('resize', () => {
     isDesktop.value = window.innerWidth >= 768
   })
 }
 
 // 点击页面其他区域关闭菜单（仅移动端）
-if (process.client) {
+if (import.meta.client) {
   document.addEventListener('click', (e: Event) => {
     if (!isDesktop.value && menuOpen.value) {
       const target = e.target as Node

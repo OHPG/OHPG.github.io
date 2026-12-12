@@ -48,8 +48,5 @@ export default defineNuxtConfig({
     }
   },
 
-  srcDir: '.',
-
-  // Nuxt 自动将 @/ 和 ~/ 解析为 srcDir（即项目根目录）
-  compatibilityDate: '2024-07-30'
+  compatibilityDate: '2025-01-01'
 })

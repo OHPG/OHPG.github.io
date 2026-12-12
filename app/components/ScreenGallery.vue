@@ -133,7 +133,7 @@
 
 <script setup lang="ts">
 import 'vue3-carousel/carousel.css'
-import site from '@/config/site.json'
+import site from '~~/config/site.json'
 
 const { Carousel, Slide, Navigation } = await import('vue3-carousel')
 
@@ -164,7 +164,7 @@ const currentTab = computed(
   () => tabs.value.find((t) => t.key === activeTab.value) ?? tabs.value[0]
 )
 
-const isMobile = () => process.client && window.innerWidth < 640
+const isMobile = () => import.meta.client && window.innerWidth < 640
 
 // 手机竖屏：单张更高，每屏少显示几张
 const phoneConfig = {
@@ -225,16 +225,16 @@ function onKeydown(e: KeyboardEvent) {
 
 // 打开时锁定页面滚动并监听键盘
 watch(lightboxOpen, (open) => {
-  if (!process.client) return
+  if (!import.meta.client) return
   document.body.style.overflow = open ? 'hidden' : ''
 })
 
 onMounted(() => {
-  if (process.client) window.addEventListener('keydown', onKeydown)
+  if (import.meta.client) window.addEventListener('keydown', onKeydown)
 })
 
 onBeforeUnmount(() => {
-  if (process.client) {
+  if (import.meta.client) {
     window.removeEventListener('keydown', onKeydown)
     document.body.style.overflow = ''
   }

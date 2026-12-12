@@ -58,8 +58,8 @@
 </template>
 
 <script setup lang="ts">
-import apps from '@/config/apps.json'
-import site from '@/config/site.json'
+import apps from '~~/config/apps.json'
+import site from '~~/config/site.json'
 </script>
 
 <style scoped>

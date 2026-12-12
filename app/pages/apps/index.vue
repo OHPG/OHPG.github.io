@@ -39,8 +39,8 @@
 </template>
 
 <script setup lang="ts">
-import apps from '@/config/apps.json'
-import site from '@/config/site.json'
+import apps from '~~/config/apps.json'
+import site from '~~/config/site.json'
 
 const abilityColors = [
   'linear-gradient(135deg, #8b5cf6, #6366f1)',

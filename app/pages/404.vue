@@ -12,5 +12,5 @@
 </template>
 
 <script setup lang="ts">
-import site from '@/config/site.json'
+import site from '~~/config/site.json'
 </script>
