@@ -55,6 +55,8 @@
               v-for="qr in qrs"
               :key="qr.name"
               @click="currentQr = qr"
+              @mouseenter="showPopover(qr, $event)"
+              @mouseleave="hoverQr = null"
             >
               <img :src="qr.url" :alt="qr.name" class="qr-thumb" />
               <span class="qr-caption">{{ qr.name }}</span>
@@ -117,6 +119,19 @@
         </div>
       </div>
     </Teleport>
+
+    <!-- 悬停气泡：Teleport 到 body，避免被页脚层叠上下文裁剪/遮挡 -->
+    <Teleport to="body">
+      <div
+        v-if="hoverQr"
+        class="qr-hover-popover"
+        :style="{ left: popoverPos.x + 'px', top: popoverPos.y + 'px' }"
+      >
+        <img :src="hoverQr.url" :alt="hoverQr.name" class="qr-popover-img" />
+        <span class="qr-popover-caption">{{ hoverQr.name }}</span>
+        <span class="qr-popover-arrow"></span>
+      </div>
+    </Teleport>
   </footer>
 </template>
 
@@ -129,6 +144,21 @@ const qrs = socialLinks.filter((s) => s.type === 'qr')
 const links = socialLinks.filter((s) => s.type === 'link')
 
 const currentQr = ref<{ name: string; url: string } | null>(null)
+
+// 悬停气泡状态与定位（固定定位，相对视口）
+const hoverQr = ref<{ name: string; url: string } | null>(null)
+const popoverPos = ref({ x: 0, y: 0 })
+
+function showPopover(qr: { name: string; url: string }, e: MouseEvent) {
+  const el = e.currentTarget as HTMLElement
+  const rect = el.getBoundingClientRect()
+  // 水平居中于缩略图，垂直落在缩略图上方（气泡自身用 translate 向上偏移）
+  popoverPos.value = {
+    x: rect.left + rect.width / 2,
+    y: rect.top,
+  }
+  hoverQr.value = qr
+}
 </script>
 
 <style scoped>
@@ -151,6 +181,7 @@ const currentQr = ref<{ name: string; url: string } | null>(null)
 }
 
 .qr-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -158,11 +189,79 @@ const currentQr = ref<{ name: string; url: string } | null>(null)
   cursor: pointer;
 }
 
+/* 悬停气泡：Teleport 到 body，fixed 定位相对视口，坐标由 JS 给出 */
+.qr-hover-popover {
+  position: fixed;
+  /* left/top 由内联 style 提供（缩略图上边缘中点）；
+     再用 translate 水平居中、并整体上移到缩略图上方 */
+  transform: translate(-50%, calc(-100% - 12px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  background: #1e1b4b;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1000;
+  animation: qr-pop-in 0.2s ease;
+}
+
+@keyframes qr-pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 6px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 12px));
+  }
+}
+
+.qr-popover-img {
+  width: 280px;
+  height: 280px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 3px solid rgba(139, 92, 246, 0.5);
+}
+
+.qr-popover-caption {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f0f0ff;
+}
+
+/* 小箭头 */
+.qr-popover-arrow {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid #1e1b4b;
+}
+
+/* 触屏设备无悬停，保留点击弹窗，隐藏气泡 */
+@media (hover: none) {
+  .qr-hover-popover {
+    display: none !important;
+  }
+}
+
 .qr-thumb {
   width: 80px;
   height: 80px;
   border-radius: 10px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #fff;
   border: 2px solid rgba(139, 92, 246, 0.3);
   transition: border-color 0.2s, transform 0.2s;
 }

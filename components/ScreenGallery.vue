@@ -95,8 +95,9 @@ const currentTab = computed(
 
 const isMobile = () => process.client && window.innerWidth < 640
 
+// 手机竖屏：单张更高，每屏少显示几张
 const phoneConfig = {
-  itemsToShow: isMobile() ? 1.5 : 3,
+  itemsToShow: isMobile() ? 1.4 : 2.2,
   itemsToScroll: 1,
   wrapAround: true,
   autoplay: 5000,
@@ -106,8 +107,9 @@ const phoneConfig = {
   snapAlign: 'center' as const,
 }
 
+// 平板横屏：单张更宽，每屏显示更少
 const tabletConfig = {
-  itemsToShow: isMobile() ? 1.3 : 2.5,
+  itemsToShow: isMobile() ? 1.1 : 1.8,
   itemsToScroll: 1,
   wrapAround: true,
   autoplay: 5000,
@@ -213,13 +215,16 @@ function handleImageError(e: Event) {
   border: 1px solid var(--border);
 }
 
+/* 手机：竖屏 9:16 */
 .phone-frame {
   aspect-ratio: 9 / 16;
-  max-height: 320px;
+  max-height: 420px;
+  margin: 0 auto;
 }
 
+/* 平板：横屏 16:9 */
 .tablet-frame {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
 }
 
 .slide-image {
