@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于 FinVideo 与隐私的声明</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card-bg: #ffffff;
+      --text: #333333;
+      --text-secondary: #666666;
+      --heading: #1a1a1a;
+      --accent: #3478f6;
+      --border: #ececec;
+      --divider: #f0f0f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .privacy-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .privacy-icon {
+      width: 56px;
+      height: 56px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1#privacyName {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 10px;
+    }
+
+    .update-date {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 32px 0 12px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    #firstDesc {
+      margin-bottom: 8px;
+    }
+
+    ul {
+      margin: 0 0 14px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .perm-item {
+      margin-bottom: 10px;
+    }
+
+    .perm-item strong {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    #contact-info {
+      color: var(--text);
+    }
+
+    #contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .effective-date {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--divider);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --card-bg: #2c2c2e;
+        --text: #e5e5e7;
+        --text-secondary: #9a9a9e;
+        --heading: #ffffff;
+        --accent: #5a9bff;
+        --border: #38383a;
+        --divider: #38383a;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="privacy-header">
+      <svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+      <h1 id="privacyName">关于 FinVideo 与隐私的声明</h1>
+      <div class="update-date">更新日期：2026.1.1</div>
+    </header>
+
+    <p id="firstDesc">FinVideo 是洛阳星跃科技有限公司开发的一款用于连接 Jellyfin、Emby、Plex 媒体服务器播放视频的高清播放器，支持多音轨、多字幕与倍速控制，4K、HDR、杜比视界完美呈现。我们深知个人信息对您的重要性，并会尽全力保护您的个人信息安全可靠。本声明旨在向您说明我们如何收集、使用、存储和保护您的个人信息。</p>
+
+    <h2>1. 我们如何收集和使用您的个人信息</h2>
+    <p>在您使用 FinVideo 的过程中，我们会在以下场景中收集和使用必要的信息。除下列情形外，我们不会主动收集与应用功能无关的个人信息：</p>
+    <ul>
+      <li class="perm-item"><strong>Jellyfin / Emby / Plex 服务器地址及凭据：</strong>当您连接 Jellyfin、Emby、Plex 媒体服务器时，我们会在您的设备本地保存服务器地址、账号及密码等登录凭据，用于访问并播放您媒体库中的视频。这些凭据仅存储在本地，仅用于您主动发起的连接。</li>
+      <li class="perm-item"><strong>屏幕方向传感器：</strong>为在播放视频时根据设备姿态自动切换横竖屏，我们会读取屏幕方向传感器数据。该数据仅用于界面方向调整，不会被存储或上传。</li>
+      <li class="perm-item"><strong>用户标识符：</strong>我们会生成并使用匿名的本地标识符，用于区分设备、统计功能使用情况并保障服务安全。</li>
+      <li class="perm-item"><strong>软硬件及系统信息：</strong>包括设备型号、操作系统版本、分辨率、解码能力等，用于适配播放参数并排查兼容性问题。</li>
+      <li class="perm-item"><strong>设备状态：</strong>读取设备运行状态，用于优化解码与播放性能。</li>
+      <li class="perm-item"><strong>WIFI 参数及状态、网络类型：</strong>用于判断网络环境、优化媒体服务器媒体流的加载与缓冲策略。</li>
+      <li class="perm-item"><strong>应用基本信息、设置、运行状态及日志：</strong>包括应用版本、您的偏好设置、运行状态与崩溃日志，用于保障应用稳定运行并持续改进产品体验。</li>
+    </ul>
+
+    <h2>2. 管理您的个人信息</h2>
+    <p>您可以通过系统设置随时开启或关闭相关权限。您在应用内添加的媒体服务器连接信息均保存在您的设备本地，您可以随时在应用内删除。卸载应用后，相关本地数据将被一并清除。</p>
+
+    <h2>3. 信息存储地点及期限</h2>
+    <p>FinVideo 的媒体服务器凭据及偏好设置等信息均存储在您的本地设备中，我们不会将上述信息上传或存储在我们的服务器上。相关信息的保存期限与应用的安装周期一致，您卸载应用即可清除。</p>
+
+    <h2>4. 如何联系我们</h2>
+    <p id="contact-info">如果您对本隐私声明有任何疑问、意见或建议，或需要行使您的相关权利，可通过以下方式与我们联系：<br />运营主体：洛阳星跃科技有限公司<br />隐私联系邮箱：<a href="mailto:privacy@ohpg.cn">privacy@ohpg.cn</a></p>
+
+    <div class="effective-date">本声明自 2026.1.1 起生效。</div>
+  </div>
+</body>
+</html>

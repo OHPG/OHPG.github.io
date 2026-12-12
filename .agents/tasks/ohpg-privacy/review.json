@@ -1,0 +1,14 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "title": "越界改动 pages/apps/[id].vue（任务明确排除）",
+      "file": "pages/apps/[id].vue",
+      "evidence": "git status 显示该文件为已修改(M)；git diff 显示新增隐私协议入口 section（链接 /apps/${app.id}/privacy.html）及 .privacy-section/.privacy-link/.privacy-icon 样式，约 50 行。",
+      "requirement": "任务 verbatim：本次不应改动 pages/apps/[id].vue 与 config/privacy.md。",
+      "consequence": "超出本次批准范围的未批准改动混入工作区，干扰用户对本次隐私协议任务的验证与提交。",
+      "fix": "回退该文件：git checkout -- \"pages/apps/[id].vue\"。如需隐私协议入口，另作单独任务批准。"
+    }
+  ],
+  "reviewDoc": "d:\\Develop\\Git\\Self\\Harmony\\FinWeb\\.agents\\tasks\\ohpg-privacy\\review.md"
+}

@@ -114,6 +114,16 @@
           </div>
         </div>
       </section>
+
+      <!-- ===== 隐私协议入口 ===== -->
+      <section class="privacy-section">
+        <a :href="`/apps/${app.id}/privacy.html`" class="privacy-link">
+          <svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" />
+          </svg>
+          <span>隐私协议</span>
+        </a>
+      </section>
     </div>
     </div>
   </div>
@@ -453,5 +463,41 @@ const displayedReviews = computed(() => {
   font-size: 0.85rem;
   color: var(--text-muted);
   line-height: 1.6;
+}
+
+/* ===== 隐私协议入口 ===== */
+.privacy-section {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.privacy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.privacy-link:hover {
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(139, 92, 246, 0.55);
+  color: #e9e0ff;
+  transform: translateY(-1px);
+}
+
+.privacy-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 </style>
