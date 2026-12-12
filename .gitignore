@@ -17,7 +17,8 @@ dist
 .tmp/
 *.tsbuildinfo
 
-# ===== 锁文件（本项目使用 npm，保留 package-lock.json） =====
+# ===== 锁文件（不提交，由流水线按 package.json 生成） =====
+package-lock.json
 pnpm-lock.yaml
 yarn.lock
 
