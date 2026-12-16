@@ -50,6 +50,8 @@
                   :src="src"
                   :alt="`${currentTab.label} ${index + 1}`"
                   class="slide-image"
+                  loading="lazy"
+                  decoding="async"
                   @error="handleImageError"
                 />
                 <span class="zoom-hint" aria-hidden="true">
